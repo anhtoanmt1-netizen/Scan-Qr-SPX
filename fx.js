@@ -20,21 +20,21 @@ X.extend({
 
 /* ---------- CSS ---------- */
 const CSS = `
-body{background:transparent}
+html.dyn body{background:transparent}
 #fxbg{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-html.fl #app{background:transparent}
-header{background:var(--hg,linear-gradient(135deg,var(--brand),var(--brand3),var(--navy)));background-size:220% 220%}
-html:not(.an-low):not(.an-off) header{animation:hgrad 16s ease infinite}
+html.dyn.fl #app{background:transparent}
+html.dyn header{background:var(--hg,linear-gradient(135deg,var(--brand),var(--brand3),var(--navy)));background-size:220% 220%}
+html.dyn:not(.an-low):not(.an-off) header{animation:hgrad 16s ease infinite}
 @keyframes hgrad{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
 @supports (-webkit-background-clip:text){
-  html:not(.an-off) .brand{background:linear-gradient(100deg,#fff 0,#fff 42%,rgba(255,255,255,.5) 50%,#fff 58%,#fff 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
+  html.dyn:not(.an-off) .brand{background:linear-gradient(100deg,#fff 0,#fff 42%,rgba(255,255,255,.5) 50%,#fff 58%,#fff 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s linear infinite}
 }
 @keyframes shine{0%{background-position:150% 0}100%{background-position:-90% 0}}
-@media (hover:hover){.card:hover,.gt:hover{transform:translateY(-2px)}}
+@media (hover:hover){html.dyn .card:hover,html.dyn .gt:hover{transform:translateY(-2px)}}
 .card,.gt,.gcard{transition:transform .25s,box-shadow .25s,background .3s,border-color .3s}
-html:not(.an-off) main>*{animation:fup .45s ease both}
+html.dyn:not(.an-off) main>*{animation:fup .45s ease both}
 @keyframes fup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-html:not(.an-low):not(.an-off) .fab{animation:fabp 2.4s ease-out infinite,fabf 4s ease-in-out infinite}
+html.dyn:not(.an-low):not(.an-off) .fab{animation:fabp 2.4s ease-out infinite,fabf 4s ease-in-out infinite}
 @keyframes fabf{0%,100%{translate:0 0}50%{translate:0 -4px}}
 /* kiểu thẻ */
 html.cs-glass .card,html.cs-glass .row,html.cs-glass .gcard,html.cs-glass .gt,html.cs-glass .sbox,html.cs-glass .gback,html.cs-glass .stats .nav button,html.cs-glass .face{background:rgba(var(--card-rgb),.52)!important;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(255,255,255,.4)!important}
@@ -97,13 +97,15 @@ const ACCENTS = ['#EE4E2C', '#7c5cff', '#00b8d9', '#12b886', '#ff4d8d', '#ffb300
 const FXN = { off: 'Tắt', bubbles: 'Bong bóng', snow: 'Tuyết', fireflies: 'Đom đóm', aurora: 'Cực quang', grid: 'Lưới chuyển động', stars: 'Sao đêm' };
 const VARS = ['--brand', '--brand2', '--brand3', '--brand-rgb', '--navy', '--navy-rgb', '--hg', '--bg', '--card', '--card-rgb', '--text', '--muted', '--line', '--input'];
 const dark = () => root.dataset.theme === 'dark';
-const effFx = () => S.fx || SKINS[S.skin || 'classic'].fx;
-const effCard = () => S.cardStyle || SKINS[S.skin || 'classic'].card;
-const anim = () => S.anim || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'full');
+const effFx = () => !S.dyn ? 'off' : (S.fx || SKINS[S.skin || 'classic'].fx);
+const effCard = () => !S.dyn ? 'soft' : (S.cardStyle || SKINS[S.skin || 'classic'].card);
+const anim = () => !S.dyn ? 'default' : (S.anim || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'full'));
 
 function applySkin(){
-  const sk = SKINS[S.skin || 'classic'], st = root.style;
+  const on = !!S.dyn; root.classList.toggle('dyn', on);
+  const sk = SKINS[(on && S.skin) || 'classic'], st = root.style;
   VARS.forEach(v => st.removeProperty(v));
+  if(!on){ ['soft', 'glass', 'flat', 'raised'].forEach(k => root.classList.remove('cs-' + k)); root.classList.remove('an-off', 'an-low'); root.dataset.rad = '1'; const m0 = document.querySelector('meta[name=theme-color]'); if(m0) m0.content = '#EE4E2C'; return; }
   const a = S.accent || sk.a;
   if(S.skin && S.skin !== 'classic' || S.accent){
     const b = sk.b && !S.accent ? sk.b : mix(a, '#ffffff', .25), c = sk.c && !S.accent ? sk.c : mix(a, '#000000', .25), navy = sk.navy || '#073763';
@@ -150,7 +152,7 @@ const E = {
         c.beginPath(); c.moveTo(s.x + s.l, s.y + s.l * .5); c.lineTo(s.x + s.l - 90, s.y + s.l * .5 - 45); c.stroke(); if(s.l > Math.max(W, H)) p.sh = null; } } }
 };
 function size(){ const d = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); }
-const busyGame = () => !!(window.SPXGames && SPXGames.cur && ['snake', 'brick', 'gold', 'bird'].includes(SPXGames.cur()));
+const busyGame = () => !!(window.SPXGames && SPXGames.cur && ['snake', 'brick', 'gold', 'bird', 'ocean'].includes(SPXGames.cur()));
 let lastSz = '';
 function fxLoop(ts){
   if(document.hidden || !cur || anim() !== 'full' || busyGame()){ cx.clearRect(0, 0, W, H); raf = 0; return; }
@@ -207,6 +209,7 @@ function ui(){
   $$('#fxPs button').forEach(b => b.onclick = () => { S.mascotSize = +b.dataset.v; save(); });
 }
 function sync(){
+  const ds = $$('#fxSet details'); if(ds[0]) ds[0].hidden = !S.dyn; if(ds[1]) ds[1].hidden = !S.gm;
   const on = (sel, f) => $$(sel + ' button').forEach(b => b.classList.toggle('on', f(b)));
   on('#fxSk', b => b.dataset.k === (S.skin || 'classic')); on('#fxAc', b => (b.dataset.a || '') === (S.accent || ''));
   on('#fxFx', b => b.dataset.v === effFx()); on('#fxCs', b => (b.dataset.v || '') === (S.cardStyle || ''));

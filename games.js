@@ -719,7 +719,7 @@ html.ls body.gm-open .gR{grid-column:2;grid-row:4;margin-top:0}
 html.ls body.gm-open #ptAdopt{grid-column:1/-1;grid-row:2/5}
 html.ls body.gm-open .gtip:not([id]){display:none}
 html.ls body.gm-open .gR>.gcard:has(>.gtip:only-child){display:none}`;
-const ORDER = ['sudoku', 'mine', 'chess', 'xiangqi', 'caro', 'g2048', 'jewels', 'domino', 'memory', 'sokoban', 'snake', 'brick', 'gold', 'bird', 'pet'];
+const ORDER = ['ocean', 'sudoku', 'mine', 'chess', 'xiangqi', 'caro', 'g2048', 'jewels', 'domino', 'memory', 'sokoban', 'snake', 'brick', 'gold', 'bird', 'pet'];
 const REG = {}, pane = {};
 let mounted = false, active = false, cur = null, rootEl;
 const isOn = id => active && !document.hidden && cur === id;
@@ -774,6 +774,6 @@ register({ id: 'sudoku', name: 'Sudoku', icon: TAB_IC.sudoku, mount: el => Sdk.m
 register({ id: 'mine', name: 'Dò mìn', icon: TAB_IC.mine, mount: el => Mine.mount(el) });
 register({ id: 'chess', name: 'Cờ vua', icon: TAB_IC.chess, mount: el => Chess.mount(el) });
 window.addEventListener('resize', () => { const d = REG[cur]; if(d && d.show && pane[cur]) d.show(); });
-window.SPXGames = { mount, register, isOn, cur: () => cur, relayout, setActive(v){ active = v; const d = REG[cur]; if(d){ if(v && d.show) d.show(); else if(!v && d.hide) d.hide(); } },
+window.SPXGames = { mount, register, isOn, back, cur: () => cur, relayout, setActive(v){ active = v; const d = REG[cur]; if(d){ if(v && d.show) d.show(); else if(!v && d.hide) d.hide(); } },
   u: { $, $$, pad, fmt, rnd, shuffle, best, IC, fit, loop }, _chess: Chess._t };
 })();

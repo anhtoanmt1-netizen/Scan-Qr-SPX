@@ -531,6 +531,9 @@ html.fl body.gamemode #scr{padding-bottom:36px}
     <div class="sg"><label class="l"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Giao diện</label>
       <label class="sr"><span>Giao diện đổi Sort code (mặc định)</span><span class="sw"><input type="checkbox" class="mdo" value="sort"><span></span></span></label>
       <label class="sr"><span>Giao diện trò chơi</span><span class="sw"><input type="checkbox" class="mdo" value="game"><span></span></span></label></div>
+    <div class="sg"><label class="l"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Tính năng nâng cao (cần mật khẩu)</label>
+      <label class="sr"><span>Giao diện động</span><span class="sw"><input type="checkbox" id="lockDyn"><span></span></span></label>
+      <label class="sr"><span>Giao diện trò chơi</span><span class="sw"><input type="checkbox" id="lockGm"><span></span></span></label></div>
     <div id="fxSet"></div>
     <button class="btn b3" id="stClose" type="button">Đóng</button>
   </div>
@@ -547,6 +550,17 @@ html.fl body.gamemode #scr{padding-bottom:36px}
 </div>
 
 <div id="rotHint"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18.500h2"/></svg><span>Xoay điện thoại về chiều dọc</span></div>
+
+<!-- Mật khẩu mở khóa -->
+<div class="ov" id="pwOv" style="z-index:120">
+  <div class="modal">
+    <h3><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Nhập mật khẩu để mở khóa</h3>
+    <p id="pwMsg"></p>
+    <input type="password" id="pwIn" inputmode="numeric" autocomplete="off" placeholder="Mật khẩu">
+    <button class="btn b2" id="pwOk" type="button">Mở khóa</button>
+    <button class="btn b1" id="pwNo" type="button">Hủy</button>
+  </div>
+</div>
 
 <div class="toast" id="toast"></div>
 
@@ -570,7 +584,8 @@ const store = {
 
 /* ---------- Cài đặt · đa ngôn ngữ ---------- */
 const $$ = q => [...document.querySelectorAll(q)];
-const S = Object.assign({ lang:'vi', fab:'left', sound:1, vol:80, mode:'sort', auto:true, orient:'auto' }, store.get('spx_settings', {}));
+const S = Object.assign({ lang:'vi', fab:'left', sound:1, vol:80, mode:'sort', auto:true, orient:'auto', dyn:false, gm:false }, store.get('spx_settings', {}));
+if(S.mode === 'game' && !S.gm) S.mode = 'sort';
 if(S.rot === false && !(store.get('spx_settings', {}).orient)) S.orient = 'port';
 const emit = () => dispatchEvent(new Event('spx-state'));
 const saveS = () => { store.set('spx_settings', S); emit(); };
@@ -688,6 +703,7 @@ const EN = {
 };
 Object.assign(EN, {"Copy": "Copy", "Tự nhảy sang hàng mới khi nhập đủ": "Auto-jump to a new row when complete", "Cho phép xoay ngang màn hình": "Allow landscape rotation", "Nhập liệu & màn hình": "Entry & screen", "Xoay điện thoại về chiều dọc": "Rotate your phone back to portrait", "Áp dụng ngay": "Apply now", "Có DATA mới từ hệ thống": "New DATA from the system", "Đã đồng bộ DATA mới cho toàn hệ thống": "New DATA synced to the whole system", "DATA mới chỉ áp dụng trên máy này": "New DATA applies to this device only", "Hệ thống": "System", "Đồng bộ toàn hệ thống: BẬT – DATA mới sẽ áp dụng cho mọi người dùng": "System-wide sync: ON – new DATA applies to all users", "Đồng bộ toàn hệ thống: CHƯA BẬT (xem config.js) – DATA chỉ áp dụng trên máy này": "System-wide sync: OFF (see config.js) – DATA applies to this device only", "Không kết nối được máy chủ đồng bộ": "Cannot reach the sync server", "Máy chủ từ chối ghi DATA (kiểm tra Rules)": "The server rejected the write (check the Rules)", "Xóa mã": "Clear code", "DATA gốc": "Original DATA", "Xóa Ward": "Clear Ward"});
 Object.assign(EN, {"Hướng màn hình": "Screen orientation", "Tự động": "Auto", "Dọc": "Portrait", "Ngang": "Landscape", "Đã chuyển sang màn hình ngang": "Switched to landscape", "Đã chuyển sang màn hình dọc": "Switched to portrait", "Đã chuyển về chế độ tự động xoay": "Back to auto-rotate"});
+Object.assign(EN, {"Tính năng nâng cao (cần mật khẩu)": "Advanced features (password required)", "Nhập mật khẩu để mở khóa": "Enter password to unlock", "Mở khóa": "Unlock", "Giao diện động đang bị khóa. Nhập mật khẩu để bật.": "Dynamic look is locked. Enter the password to enable it.", "Giao diện trò chơi đang bị khóa. Nhập mật khẩu để bật.": "Game interface is locked. Enter the password to enable it.", "Đã mở khóa Giao diện động": "Dynamic look unlocked", "Đã mở khóa Giao diện trò chơi": "Game interface unlocked", "Đã khóa Giao diện động, trở về giao diện mặc định": "Dynamic look locked, back to the default look", "Đã khóa Giao diện trò chơi": "Game interface locked", "Mật khẩu": "Password"});
 const EN_RE = [
   [/^Đã sao chép (\d+) mã SPX$/, (m, a) => 'Copied ' + a + ' SPX codes'],
   [/^(.+) · (\d+) dòng$/, (m, a, b) => a + ' · ' + b + ' rows'],
@@ -1584,7 +1600,7 @@ addEventListener('orientationchange', () => setTimeout(updateLS, 250));
 function applyFab(){ $('#fab').classList.toggle('right', S.fab === 'right'); }
 function whenGames(cb){ if(window.SPXGames) cb(); else addEventListener('load', cb, { once:true }); }
 function applyMode(){
-  const g = S.mode === 'game';
+  const g = S.mode === 'game' && S.gm;
   document.body.classList.toggle('gamemode', g);
   $('#sortApp').hidden = g; $('#gameRoot').hidden = !g;
   if(g) whenGames(() => { SPXGames.mount($('#gameRoot')); SPXGames.setActive(true); });
@@ -1597,6 +1613,7 @@ function syncSet(){
   $$('.snd').forEach(i => i.checked = +i.value === S.sound);
   $$('.mdo').forEach(i => i.checked = i.value === S.mode);
   $('#vol').value = S.vol; $('#volTxt').textContent = S.vol + '%';
+  $('#lockDyn').checked = !!S.dyn; $('#lockGm').checked = !!S.gm; $$('.mdo').forEach(i => { if(i.value === 'game') i.disabled = !S.gm; });
   $('#optAuto').checked = S.auto; $$('#segOri button').forEach(b => b.classList.toggle('on', b.dataset.v === S.orient));
 }
 $('#btnSet').onclick = () => { syncSet(); stOv.classList.add('show'); };
@@ -1615,10 +1632,28 @@ $('#vol').oninput = e => { S.vol = +e.target.value; $('#volTxt').textContent = S
 $('#vol').onchange = () => beep(true, S.sound === 4 ? 1 : S.sound);
 $$('.mdo').forEach(i => i.onchange = () => {
   if(!i.checked){ syncSet(); return; }
-  if(S.mode === i.value){ syncSet(); return; }
+  if(S.mode === i.value || (i.value === 'game' && !S.gm)){ syncSet(); return; }
   S.mode = i.value; saveS(); applyMode(); syncSet(); stOv.classList.remove('show');
   toast(S.mode === 'game' ? 'Đã chuyển sang giao diện trò chơi' : 'Đã chuyển về giao diện Sort code', 'ok');
 });
+
+/* ---------- Khóa tính năng nâng cao bằng mật khẩu ---------- */
+let pwCb = null;
+function askPw(msg, cb){ $('#pwMsg').textContent = msg; $('#pwIn').value = ''; pwCb = cb; $('#pwOv').classList.add('show'); setTimeout(() => $('#pwIn').focus(), 120); }
+function pwDone(ok){ const cb = pwCb; pwCb = null; $('#pwOv').classList.remove('show'); if(cb) cb(ok); }
+$('#pwOk').onclick = () => { if($('#pwIn').value === PASS){ pwDone(true); } else { beep(false); toast('Sai mật khẩu', 'err'); $('#pwIn').value = ''; $('#pwIn').focus(); } };
+$('#pwNo').onclick = () => pwDone(false);
+$('#pwIn').addEventListener('keydown', e => { if(e.key === 'Enter') $('#pwOk').click(); });
+$('#lockDyn').onchange = e => {
+  const el = e.target;
+  if(el.checked){ el.checked = false; askPw('Giao diện động đang bị khóa. Nhập mật khẩu để bật.', ok => { if(ok){ S.dyn = true; saveS(); syncSet(); toast('Đã mở khóa Giao diện động', 'ok'); } else syncSet(); }); }
+  else { S.dyn = false; ['skin', 'fx', 'accent', 'cardStyle', 'rad', 'anim'].forEach(k => delete S[k]); saveS(); syncSet(); toast('Đã khóa Giao diện động, trở về giao diện mặc định', 'info'); }
+};
+$('#lockGm').onchange = e => {
+  const el = e.target;
+  if(el.checked){ el.checked = false; askPw('Giao diện trò chơi đang bị khóa. Nhập mật khẩu để bật.', ok => { if(ok){ S.gm = true; saveS(); syncSet(); toast('Đã mở khóa Giao diện trò chơi', 'ok'); } else syncSet(); }); }
+  else { S.gm = false; if(S.mode === 'game'){ S.mode = 'sort'; applyMode(); } delete S.mascot; saveS(); syncSet(); toast('Đã khóa Giao diện trò chơi', 'info'); }
+};
 
 /* ---------- Khởi động ---------- */
 loadData().then(() => { rows.forEach(resolve); resolve(batch); renderAll(); syncCont(); renderHistory(); applyFab(); updateLS(); applyOrient(false); applyLang(); applyMode(); syncSet(); syncCheck(); });
@@ -1630,6 +1665,10 @@ if('serviceWorker' in navigator) addEventListener('load', () => navigator.servic
 <script src="games_c.js"></script>
 <script src="games_d.js"></script>
 <script src="games_e.js"></script>
+<script src="ocean_data.js"></script>
+<script src="ocean_art.js"></script>
+<script src="ocean.js"></script>
+<script src="ocean_ui.js"></script>
 <script src="fx.js"></script>
 <script src="mascot.js"></script>
 </body>

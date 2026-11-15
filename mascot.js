@@ -209,7 +209,7 @@ const Fly = {
 /* ---------- Điều phối ---------- */
 let X_ptX = -999, X_ptY = -999;
 const KINDS = { cat: Cat, dino: Dino, spider: Spider, butterfly: Fly };
-const want = () => S.mode === 'game' && (S.mascot || 'cat') !== 'off' && !document.hidden && (window.SPXFX ? SPXFX.anim() : 'full') !== 'off';
+const want = () => S.mode === 'game' && S.gm && (S.mascot || 'cat') !== 'off' && !document.hidden && (window.SPXFX ? SPXFX.anim() : 'full') !== 'off' && !(window.SPXGames && SPXGames.cur && SPXGames.cur() === 'ocean');
 const busy = () => !!(window.SPXGames && SPXGames.cur && ['snake', 'brick', 'gold', 'bird'].includes(SPXGames.cur()));
 function ensure(){
   if(cvs) return; cvs = document.createElement('canvas'); cvs.id = 'mascot'; cvs.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:35';
