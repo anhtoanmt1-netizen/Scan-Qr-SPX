@@ -31,3 +31,16 @@
 - Nhận dạng giọng nói tiếng Việt phụ thuộc trình duyệt; Chrome Android thường hỗ trợ tốt hơn. Có thể gõ Ward nếu không có SpeechRecognition.
 - Service Worker cache tệp ứng dụng và `data.json`; các thư viện CDN bên ngoài có thể cần Internet khi tải lần đầu.
 - Tên tỉnh được bỏ tiền tố “Tỉnh” ở đầu và so sánh không dấu/không phân biệt hoa thường khi tìm kiếm. Không tự ý đổi tên địa giới hành chính sang danh mục mới nếu dữ liệu nguồn chưa cập nhật.
+
+---
+
+## Cập nhật: Cập nhật DATA từ file & âm báo
+
+**Cập nhật từ file (.xlsx / .xls / .csv)**
+- CSV tự nhận mã hóa (UTF-8, UTF-8 BOM, UTF-16, Windows-1258) và dấu phân cách (`,` `;` Tab) nên không còn lỗi font tiếng Việt. Chữ Việt tách dấu (NFC) cũng được chuẩn hóa.
+- Nút **Tải file mẫu (.xlsx)** trong hộp “Cập nhật DATA”: 4 cột A Tỉnh · B Ward · C Deli station · D Sort code, kèm dòng **Mô tả** và **Ví dụ** tiếng Việt cho từng cột.
+- Khi tải lên, app tự bỏ qua mọi dòng bắt đầu bằng `Mô tả`, `Ví dụ`, `Ghi chú` (giữ hay xóa đều được), tự tìm dòng tiêu đề và nhận đúng cột theo tên, lấy sheet đầu tiên có dữ liệu.
+
+**Âm báo khi nhập thành công**
+- Mặc định là file `ting_spx.mp3` (tùy chọn “1. Mặc định” trong Cài đặt). Các âm 2, 3 và tắt âm giữ nguyên. Âm lỗi vẫn là tiếng cảnh báo tổng hợp.
+- `sw.js` đã cache file này (phiên bản cache `spx-scan-v12`).
