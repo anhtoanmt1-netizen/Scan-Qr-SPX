@@ -48,3 +48,25 @@
 **Quét liên tục + Ward chung (nhập/bắn mã vào ô SPX)**
 - Khi bật Quét liên tục và Ward chung đã khớp Hub, bắn hoặc nhập mã vào ô SPX Tracking Number rồi nhấn Enter (máy bắn mã), dán mã, hoặc rời ô: app tự điền Ward, Hub, Sort code của Ward chung và chuyển con trỏ sang ô SPX của hàng trống kế tiếp (tự tạo hàng mới nếu hết).
 - Mã trùng thì báo lỗi, không điền, không chuyển hàng. Hàng đã tự chọn Ward riêng thì giữ nguyên Ward đó.
+
+---
+
+## Cập nhật: Mật khẩu số · Xem/chỉnh DATA · Gộp DATA · 2 nhánh
+
+**Bảng đã xuất file**: có nút **Sao chép tất cả SPX Tracking Number (N)**, mỗi mã một dòng, giữ nguyên danh sách ngay cả sau khi bấm “Xóa danh sách & làm mới”.
+
+**Mật khẩu**: bấm nút khóa trong “Cập nhật DATA” sẽ hiện bàn phím số (nhập đủ 6 số là tự kiểm tra, sai thì rung). Mở khóa có hiệu lực đến khi đóng hộp Cập nhật DATA. Xem DATA không cần mật khẩu.
+
+**Xem DATA** (nút “Xem DATA: Tỉnh → Deli station → Ward”): cây nhánh Tỉnh → Deli station → Ward + Sort code, có ô tìm kiếm (không cần gõ dấu).
+
+**Hai nhánh áp dụng**
+- **Cá nhân (máy này)**: lưu ở `localStorage` (`spx_pers`) dưới dạng lớp phủ lên DATA hệ thống (thêm / xóa / thay thế toàn bộ). DATA hệ thống cập nhật sau đó thì thay đổi cá nhân vẫn được giữ. Có thể khôi phục từng mục đã xóa hoặc bỏ mọi thay đổi cá nhân.
+- **Hệ thống (mọi người)**: ghi lên Firebase, mọi máy nhận qua cơ chế đồng bộ sẵn có. Chỉ hiện khi `SYNC_URL` trong `config.js` có giá trị. Trước khi ghi, app lấy DATA mới nhất từ máy chủ để không ghi đè thay đổi của người khác.
+
+**Xóa** theo từng cấp: cả tỉnh, cả Deli station, hoặc từng dòng Ward + Sort code, rồi chọn nhánh.
+
+**Cập nhật bằng file/link**: có bước xem trước. Chế độ **Gộp** (mặc định) hoặc **Thay thế toàn bộ**. Một dòng được xác định bằng Tỉnh + Deli station + Ward. Các trường hợp trùng một phần được hỏi để chọn *Giữ hiện tại / Dùng của file / Giữ cả hai*:
+- cùng Tỉnh + Deli station + Ward nhưng **sai Sort code**;
+- cùng Tỉnh + Ward + Sort code nhưng **sai Deli station**;
+- cùng Tỉnh + Deli station + Sort code (mã riêng của một Ward) nhưng **sai Ward**.
+Có nút chọn nhanh “Giữ tất cả hiện tại” / “Dùng tất cả của file”. Dòng giống hệt được bỏ qua.

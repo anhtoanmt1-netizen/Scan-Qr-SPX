@@ -355,6 +355,64 @@ html.fl body.gamemode #scr{padding-bottom:36px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* ---- Mật khẩu số · Xem DATA · Gộp DATA ---- */
+.lockbtn{width:100%;height:44px;border-radius:13px;background:var(--input);border:1.5px dashed var(--line);color:var(--muted);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;gap:8px;transition:.2s;margin-top:0}
+.lockbtn svg{width:17px;height:17px;display:none}
+.lockbtn.on{border-style:solid;border-color:var(--ok);color:var(--ok);background:rgba(26,158,92,.1)}
+.lockbtn:active{transform:scale(.97)}
+.modal .lockbtn + .btn{margin-top:8px}
+.pinm{max-width:320px}
+.pdots{display:flex;justify-content:center;gap:13px;margin:4px 0 16px}
+.pdots i{width:15px;height:15px;border-radius:50%;border:2px solid var(--line);transition:.15s}
+.pdots i.on{background:var(--brand);border-color:var(--brand);transform:scale(1.12)}
+.pdots.bad i{border-color:var(--err);background:var(--err)}
+.pdots.bad{animation:pinshake .4s}
+@keyframes pinshake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{height:58px;border-radius:16px;background:var(--input);border:1.5px solid var(--line);color:var(--text);font-size:23px;font-weight:800;transition:.12s;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;user-select:none}
+.pad button:active{transform:scale(.93);background:var(--brand);color:#fff;border-color:var(--brand)}
+.pad button.fn{font-size:13px;color:var(--muted);font-weight:700}
+.pad svg{width:24px;height:24px}
+.bd{background:var(--err);color:#fff;box-shadow:0 6px 16px rgba(217,48,37,.35)}
+.btn:disabled{opacity:.45;pointer-events:none}
+.cpy.done{background:rgba(26,158,92,.15);color:var(--ok)}
+.modal.wide{max-width:470px}
+.dtm{display:flex;flex-direction:column;overflow:hidden;height:calc(var(--vh,1vh)*92)}
+.dtm > *{flex:none}
+.dttree{flex:1 1 auto;min-height:120px;overflow:auto;border:1.5px solid var(--line);border-radius:12px;background:var(--input);margin-top:6px;-webkit-overflow-scrolling:touch}
+.tn{display:flex;align-items:center;gap:6px;padding:9px 8px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;-webkit-tap-highlight-color:transparent}
+.tn:active{background:var(--sel)}
+.tn .ar{width:16px;height:16px;flex:none;color:var(--muted);transition:.2s}
+.tn.open > .ar{transform:rotate(90deg);color:var(--brand)}
+.tn .nm{flex:1;min-width:0;font-weight:800;word-break:break-word}
+.tn .ct{font-size:10.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.tn.h{padding-left:24px}.tn.h .nm{font-weight:700;font-size:12.5px}
+.tw{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 46px;border-bottom:1px dashed var(--line);font-size:12.5px}
+.tw .wn{flex:1;min-width:0;word-break:break-word}
+.tw code{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:800;color:var(--brand);background:rgba(var(--brand-rgb),.09);padding:2px 6px;border-radius:6px;white-space:nowrap}
+.td{flex:none;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--err);background:rgba(217,48,37,.1)}
+.td svg{width:16px;height:16px}
+.td:active{transform:scale(.9)}
+.bdg{font-size:9.5px;font-weight:800;color:#fff;background:var(--navy);border-radius:6px;padding:1px 5px;margin-left:5px;vertical-align:middle}
+.persbox{margin-top:8px;padding:9px;border-radius:12px;border:1.5px solid var(--line);font-size:12px;max-height:30vh;overflow:auto}
+.pdel{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:11.5px}
+.pdel button{flex:none;font-size:11px;font-weight:800;color:var(--brand);padding:5px 9px;border-radius:8px;background:rgba(var(--brand-rgb),.1)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(var(--navy-rgb),.09)}
+.chip.g{color:var(--ok);background:rgba(26,158,92,.13)}.chip.w{color:#b26a00;background:rgba(255,170,0,.17)}.chip.r{color:var(--err);background:rgba(217,48,37,.11)}
+.seg.tall button{height:auto;min-height:38px;padding:6px 4px;line-height:1.25}
+.mgbody{margin-top:10px}
+.mgm{display:flex;flex-direction:column}
+.cfh{display:flex;gap:8px;margin:8px 0 2px}
+.modal .cfh .btn{height:36px;margin:0;font-size:12px;flex:1}
+.cf{border:1.5px solid var(--line);border-radius:12px;padding:8px;margin-top:8px;background:var(--input)}
+.cft{font-size:12.5px;font-weight:800;margin-bottom:5px;display:flex;gap:6px;justify-content:space-between;align-items:flex-start;word-break:break-word}
+.kd{font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:rgba(255,170,0,.2);color:#b26a00;white-space:nowrap}
+.cfo{display:flex;gap:8px;align-items:flex-start;padding:7px 8px;border-radius:9px;border:1.5px solid transparent;font-size:12px;cursor:pointer;line-height:1.45;word-break:break-word}
+.cfo.sel{border-color:var(--brand);background:rgba(var(--brand-rgb),.07)}
+.cfo input{width:17px;height:17px;min-width:17px;padding:0;border:0;margin-top:1px;accent-color:var(--brand);background:none;flex:none}
+mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px;font-weight:800}
 </style>
 </head>
 <body>
@@ -452,8 +510,8 @@ html.fl body.gamemode #scr{padding-bottom:36px}
 <div class="ov" id="upOv">
   <div class="modal">
     <h3><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Cập nhật DATA</h3>
-    <label class="l" for="pw"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Mật khẩu</label>
-    <input type="password" id="pw" inputmode="numeric" autocomplete="off" placeholder="Nhập mật khẩu">
+    <button class="lockbtn" id="lockBtn" type="button"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span class="lt"></span></button>
+    <button class="btn b1" id="btnTree" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h6M4 12h6M4 19h6M10 5v14M10 12h10M10 19h10M10 5h10"/></svg>Xem DATA: Tỉnh → Deli station → Ward</button>
     <label class="l" for="sheetUrl" style="margin-top:10px"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>Link Google Sheet</label>
     <input type="url" id="sheetUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/…">
     <button class="btn b2" id="upLink">Cập nhật từ link</button>
@@ -462,9 +520,10 @@ html.fl body.gamemode #scr{padding-bottom:36px}
     <input type="file" id="fileIn" accept=".xlsx,.xls,.csv" style="padding-top:9px;height:auto;min-height:40px">
     <button class="btn b3" id="upGo">Cập nhật từ file</button>
     <button class="btn b1" id="upTpl" type="button">Tải file mẫu (.xlsx)</button>
-    <div class="dmeta">Mẫu có sẵn dòng Mô tả + Ví dụ cho từng cột; app tự bỏ qua các dòng này khi cập nhật.</div>
+    <div class="dmeta">Mẫu có sẵn dòng Mô tả + Ví dụ cho từng cột; app tự bỏ qua các dòng này khi cập nhật. Sau khi chọn file, app sẽ cho xem trước và hỏi khi có dòng trùng một phần.</div>
     <div class="dmeta" id="syncNote" style="font-weight:700"></div>
     <div class="dmeta" id="dataMeta"></div>
+    <div class="dmeta" id="persNote" style="font-weight:700;color:var(--brand)"></div>
     <div class="dmeta">Cột: A Tỉnh · B Ward · C Deli station · D Sort code. Sheet cần chia sẻ “Bất kỳ ai có đường liên kết” (Người xem).</div>
     <button class="btn b1" id="upReset">Khôi phục DATA gốc</button>
     <button class="btn b1" id="upClose">Đóng</button>
@@ -479,6 +538,7 @@ html.fl body.gamemode #scr{padding-bottom:36px}
     <p id="doneTxt"></p>
     <button class="btn b2" id="dShare"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>Chia sẻ file</button>
     <button class="btn b1" id="dSave">Tải file về máy</button>
+    <button class="btn b1 cpy" id="dCopy" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/></svg><span class="ct2">Sao chép tất cả SPX Tracking Number</span></button>
     <button class="btn b3" id="dClear">Xóa danh sách &amp; làm mới</button>
     <button class="btn b1" id="dClose">Đóng</button>
   </div>
@@ -561,6 +621,63 @@ html.fl body.gamemode #scr{padding-bottom:36px}
     <input type="password" id="pwIn" inputmode="numeric" autocomplete="off" placeholder="Mật khẩu">
     <button class="btn b2" id="pwOk" type="button">Mở khóa</button>
     <button class="btn b1" id="pwNo" type="button">Hủy</button>
+  </div>
+</div>
+
+<!-- Bàn phím nhập mật khẩu -->
+<div class="ov" id="pinOv" style="z-index:130">
+  <div class="modal pinm">
+    <h3><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Nhập mật khẩu</h3>
+    <p id="pinMsg" style="text-align:center;word-break:normal"></p>
+    <div class="pdots" id="pinDots"></div>
+    <div class="pad" id="pinPad">
+      <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+      <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+      <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+      <button type="button" data-k="clr" class="fn">Xóa hết</button><button type="button" data-k="0">0</button>
+      <button type="button" data-k="del" class="fn" aria-label="Xóa số cuối"><svg viewBox="0 0 24 24"><path d="M21 5H9l-6 7 6 7h12a1 1 0 001-1V6a1 1 0 00-1-1zM17 9l-5 5M12 9l5 5"/></svg></button>
+    </div>
+    <button class="btn b1" id="pinNo" type="button">Hủy</button>
+  </div>
+</div>
+
+<!-- Chọn phạm vi: cá nhân / hệ thống -->
+<div class="ov" id="scpOv" style="z-index:70">
+  <div class="modal">
+    <h3 id="scpT"></h3>
+    <p id="scpX" style="word-break:normal"></p>
+    <button class="btn b3" id="scpMe" type="button"></button>
+    <button class="btn bd" id="scpSys" type="button"></button>
+    <button class="btn b1" id="scpNo" type="button">Hủy</button>
+  </div>
+</div>
+
+<!-- Xem DATA dạng nhánh -->
+<div class="ov" id="dtOv" style="z-index:60">
+  <div class="modal wide dtm">
+    <h3><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/></svg>DATA hiện tại</h3>
+    <button class="lockbtn" id="dtLock" type="button"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span class="lt"></span></button>
+    <input type="search" id="dtQ" placeholder="Tìm tỉnh, Deli station, Ward, Sort code…" autocomplete="off" style="margin-top:8px">
+    <div class="dmeta" id="dtSum" style="margin-top:6px"></div>
+    <div class="dttree" id="dtTree"></div>
+    <div id="dtPers"></div>
+    <button class="btn b1" id="dtClose" type="button">Đóng</button>
+  </div>
+</div>
+
+<!-- Xem trước cập nhật DATA -->
+<div class="ov" id="mgOv" style="z-index:65">
+  <div class="modal wide mgm">
+    <h3><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5zM14 3v5h5"/></svg>Xem trước cập nhật</h3>
+    <div class="dmeta" id="mgSrc" style="margin-top:0;font-weight:700"></div>
+    <label class="l" style="margin-top:10px">Cách cập nhật</label>
+    <div class="seg tall" id="mgMode"><button type="button" data-v="merge" class="on">Gộp vào DATA hiện có</button><button type="button" data-v="replace">Thay thế toàn bộ</button></div>
+    <div id="mgScopeBox"><label class="l" style="margin-top:10px">Áp dụng cho</label>
+      <div class="seg tall" id="mgScope"><button type="button" data-v="me" class="on">Chỉ máy này (cá nhân)</button><button type="button" data-v="sys">Toàn hệ thống (mọi người)</button></div></div>
+    <div class="mgbody" id="mgBody"></div>
+    <div class="dmeta" id="mgSum" style="font-weight:700;color:var(--text)"></div>
+    <button class="btn b2" id="mgOk" type="button">Áp dụng</button>
+    <button class="btn b1" id="mgNo" type="button">Hủy</button>
   </div>
 </div>
 
@@ -708,6 +825,7 @@ Object.assign(EN, {"Hướng màn hình": "Screen orientation", "Tự động": 
 Object.assign(EN, {"Tính năng nâng cao (cần mật khẩu)": "Advanced features (password required)", "Nhập mật khẩu để mở khóa": "Enter password to unlock", "Mở khóa": "Unlock", "Giao diện động đang bị khóa. Nhập mật khẩu để bật.": "Dynamic look is locked. Enter the password to enable it.", "Giao diện trò chơi đang bị khóa. Nhập mật khẩu để bật.": "Game interface is locked. Enter the password to enable it.", "Đã mở khóa Giao diện động": "Dynamic look unlocked", "Đã mở khóa Giao diện trò chơi": "Game interface unlocked", "Đã khóa Giao diện động, trở về giao diện mặc định": "Dynamic look locked, back to the default look", "Đã khóa Giao diện trò chơi": "Game interface locked", "Mật khẩu": "Password"});
 Object.assign(EN, {"Tải file mẫu (.xlsx)": "Download template (.xlsx)", "Mẫu có sẵn dòng Mô tả + Ví dụ cho từng cột; app tự bỏ qua các dòng này khi cập nhật.": "The template includes a Description + Example row for each column; the app ignores these rows when updating.", "Đã tải file mẫu": "Template downloaded"});
 Object.assign(EN, {"Hãy chọn Ward chung ở mục Quét liên tục để tự điền": "Choose the shared Ward in Continuous scan to auto-fill"});
+Object.assign(EN, {"Xem DATA: Tỉnh → Deli station → Ward": "View DATA: Province → Delivery station → Ward", "Sao chép tất cả SPX Tracking Number": "Copy all SPX Tracking Numbers", "Nhập mật khẩu": "Enter password", "Hủy": "Cancel", "Xóa hết": "Clear", "DATA hiện tại": "Current DATA", "Xem trước cập nhật": "Update preview", "Cách cập nhật": "Update mode", "Gộp vào DATA hiện có": "Merge into current DATA", "Thay thế toàn bộ": "Replace all", "Áp dụng cho": "Apply to", "Chỉ máy này (cá nhân)": "This device only (personal)", "Toàn hệ thống (mọi người)": "System-wide (everyone)", "Tìm tỉnh, Deli station, Ward, Sort code…": "Search province, station, ward, sort code…", "Đóng": "Close"});
 const EN_RE = [
   [/^Đã sao chép (\d+) mã SPX$/, (m, a) => 'Copied ' + a + ' SPX codes'],
   [/^(.+) · (\d+) dòng$/, (m, a, b) => a + ' · ' + b + ' rows'],
@@ -865,11 +983,68 @@ $('#btnShareApp').onclick = async () => {
 
 /* ---------- DATA ---------- */
 let DATA = [], PROVS = [], curPK = '';
+let SYS = [], TREE = null;                                         // SYS: DATA hệ thống · PERS: lớp phủ cá nhân (thêm / xóa / thay thế toàn bộ)
+const PERS0 = () => ({ base:null, add:[], del:[] });
+let PERS = Object.assign(PERS0(), store.get('spx_pers', null) || {});
 function cleanProvince(raw){
   let n = String(raw ?? '').normalize('NFC').replace(/\s+/g,' ').trim();
   if(/^tinh\s/.test(strip(n))) n = n.slice(4).trim();             // bỏ chữ "tỉnh"
   return n.toLowerCase().replace(/(^|\s)\S/g, c => c.toUpperCase());
 }
+/*PURE-START*/
+const nk = r => ({ pk: strip(cleanProvince(r[0])), wk: strip(r[1]), hk: strip(r[2]), sk: strip(r[3]) });   // khóa chuẩn hóa của 1 dòng [Tỉnh, Ward, Deli station, Sort code]
+const key4 = k => k.pk + '|' + k.hk + '|' + k.wk + '|' + k.sk;
+const key3 = k => k.pk + '|' + k.hk + '|' + k.wk;
+const sameRule = (a, b) => a.t === b.t && a.pk === b.pk && (a.hk || '') === (b.hk || '') && (a.wk || '') === (b.wk || '') && (a.sk || '') === (b.sk || '');
+function delMatch(d, k){                                   // quy tắc xóa: p = cả tỉnh · h = cả Deli station · r = đúng 1 dòng Ward + Sort code
+  if(d.pk !== k.pk) return false;
+  if(d.t === 'p') return true;
+  if(d.hk !== k.hk) return false;
+  if(d.t === 'h') return true;
+  return d.wk === k.wk && d.sk === k.sk;
+}
+function effectiveRows(sys, pers){                         // DATA hệ thống + lớp phủ cá nhân
+  let list = pers.base || sys;
+  if(pers.del.length) list = list.filter(r => { const k = nk(r); return !pers.del.some(d => delMatch(d, k)); });
+  if(pers.add.length){ const ex = new Set(list.map(r => key4(nk(r)))); list = list.concat(pers.add.filter(r => !ex.has(key4(nk(r))))); }
+  return list;
+}
+function analyze(base, file){                              // so file với DATA hiện có: mới / giống hệt / trùng một phần (3 trên 4 trường)
+  const ex = new Set(), m3 = new Map(), mps = new Map(), mph = new Map();
+  const put = (m, k, r) => { const a = m.get(k); if(a) a.push(r); else m.set(k, [r]); };
+  base.forEach(r => { const k = nk(r); ex.add(key4(k)); put(m3, key3(k), r); put(mps, k.pk + '|' + k.wk + '|' + k.sk, r); put(mph, k.pk + '|' + k.hk + '|' + k.sk, r); });
+  const seen = new Set(), out = { adds: [], same: 0, conf: [], fdup: 0 };
+  file.forEach(f => {
+    const k = nk(f), k4 = key4(k);
+    if(seen.has(k4)){ out.fdup++; return; } seen.add(k4);
+    if(ex.has(k4)){ out.same++; return; }
+    let o = m3.get(key3(k));                                                   // cùng Tỉnh + Deli station + Ward, khác Sort code
+    if(o){ out.conf.push({ kind:'sort', f, old:o[0] }); return; }
+    o = mps.get(k.pk + '|' + k.wk + '|' + k.sk);                               // cùng Tỉnh + Ward + Sort code, khác Deli station
+    if(o){ out.conf.push({ kind:'hub', f, old:o[0] }); return; }
+    o = mph.get(k.pk + '|' + k.hk + '|' + k.sk);                               // cùng Tỉnh + Deli station + Sort code (mã riêng của 1 Ward), khác Ward
+    if(o && new Set(o.map(r => strip(r[1]))).size === 1){ out.conf.push({ kind:'ward', f, old:o[0] }); return; }
+    out.adds.push(f);
+  });
+  return out;
+}
+function repStats(base, file){                             // chế độ Thay thế toàn bộ: bao nhiêu dòng mới / giữ / bị xóa
+  const fk = new Set(file.map(r => key4(nk(r)))), bk = new Set(base.map(r => key4(nk(r)))); let keep = 0;
+  fk.forEach(x => { if(bk.has(x)) keep++; });
+  return { add: fk.size - keep, keep, del: bk.size - keep };
+}
+function planMerge(an, choice){                            // choice[i]: keep | use (thay dòng cũ) | both (giữ cả hai)
+  const adds = an.adds.slice(), repl = [];
+  an.conf.forEach((c, i) => { const v = choice[i] || 'keep'; if(v === 'use') repl.push({ old:c.old, nw:c.f }); else if(v === 'both') adds.push(c.f); });
+  return { adds, repl };
+}
+function applyPlanToList(base, plan){                      // áp dụng kế hoạch gộp lên 1 danh sách (nhánh Hệ thống)
+  const rm = new Set(plan.repl.map(x => key4(nk(x.old))));
+  return base.filter(r => !rm.has(key4(nk(r)))).concat(plan.adds, plan.repl.map(x => x.nw));
+}
+/*PURE-END*/
+
+const eff = () => effectiveRows(SYS, PERS);
 function buildData(list){
   const best = {};  // key -> tên có dấu đầy đủ nhất
   list.forEach(r => {
@@ -881,6 +1056,7 @@ function buildData(list){
     return { p: best[pk], pk, w: String(r[1]).trim(), wk: strip(r[1]), h: String(r[2]).trim(), s: String(r[3]).trim() };
   });
   PROVS = [...new Set(DATA.map(d => d.pk))].map(k => ({ k, n: best[k] })).sort((a,b) => a.n.localeCompare(b.n, 'vi'));
+  TREE = null;
 }
 function fillProvinces(){
   const sel = $('#province'); sel.innerHTML = '';
@@ -895,7 +1071,7 @@ async function loadData(){
     try{ list = await (await fetch('data.json', {cache:'no-cache'})).json(); }
     catch(e){ list = []; toast('Không tải được DATA', 'err'); }
   }
-  buildData(list); fillProvinces();
+  SYS = list; buildData(eff()); fillProvinces();
 }
 
 /* ---------- Trạng thái chung ---------- */
@@ -1377,8 +1553,8 @@ const fmtTime = t => { const d = new Date(t); return `${pad(d.getDate())}/${pad(
 function renderMeta(){
   const m = store.get('spx_data_meta', null);
   $('#dataMeta').textContent = m ? `Đang dùng: ${m.src} · ${m.n} dòng · cập nhật ${fmtTime(m.time)}` : 'Đang dùng DATA gốc đi kèm app';
+  const ps = persSummary(); $('#persNote').textContent = ps ? 'Thay đổi cá nhân (chỉ máy này): ' + ps : '';
 }
-function checkPw(){ if($('#pw').value === PASS) return true; beep(false); toast('Sai mật khẩu', 'err'); return false; }
 /* ---------- Đọc & làm sạch DATA ---------- */
 const cell = c => String(c ?? '').normalize('NFC').replace(/[\u200b-\u200d\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim();   // NFC: sửa chữ Việt bị tách dấu
 const NOTE_RE = /^(mo ta|vi du|ghi chu|luu y|huong dan)\b/;           // dòng chú thích trong file mẫu
@@ -1436,8 +1612,8 @@ function downloadTemplate(){
 }
 function applyData(data, src, ver){
   if(!data.length) throw new Error('Không có dòng hợp lệ (cần cột A Tỉnh, B Ward, C Deli station, D Sort code)');
-  store.set('spx_data', data); store.set('spx_data_meta', { src, time: Date.now(), n: data.length, ver: ver || 0 });
-  buildData(data); fillProvinces(); rows.forEach(resolve); resolve(batch); save(); renderAll(); syncCont(); renderMeta();
+  SYS = data; store.set('spx_data', data); store.set('spx_data_meta', { src, time: Date.now(), n: data.length, ver: ver || 0 });
+  buildData(eff()); fillProvinces(); rows.forEach(resolve); resolve(batch); save(); renderAll(); syncCont(); renderMeta();
   upOv.classList.remove('show'); beep(true); toast(`Đã cập nhật ${data.length} dòng (${src})`, 'ok');
 }
 function parseCSV(t, d = ','){
@@ -1480,11 +1656,11 @@ async function fetchSheet(link){
   throw new Error('Không đọc được Google Sheet. Hãy chia sẻ ở chế độ “Bất kỳ ai có đường liên kết” (Người xem) rồi thử lại');
 }
 $('#btnUp').onclick = () => {
-  $('#pw').value = ''; $('#fileIn').value = ''; $('#sheetUrl').value = store.get('spx_sheet_link', '');
+  setUnlocked(false); $('#fileIn').value = ''; $('#sheetUrl').value = store.get('spx_sheet_link', '');
   renderMeta(); $('#syncNote').textContent = syncOn() ? 'Đồng bộ toàn hệ thống: BẬT – DATA mới sẽ áp dụng cho mọi người dùng' : 'Đồng bộ toàn hệ thống: CHƯA BẬT (xem config.js) – DATA chỉ áp dụng trên máy này';
   upOv.classList.add('show');
 };
-$('#upClose').onclick = () => upOv.classList.remove('show');
+$('#upClose').onclick = () => { upOv.classList.remove('show'); setUnlocked(false); };
 /* ---------- Đồng bộ DATA toàn hệ thống (Firebase Realtime Database, cấu hình trong config.js) ---------- */
 const SYNC = String((window.SPX_CONFIG && window.SPX_CONFIG.SYNC_URL) || '').replace(/\/+$/, '');
 const syncOn = () => !!SYNC;
@@ -1529,23 +1705,28 @@ setInterval(syncCheck, 90000);
 document.addEventListener('visibilitychange', () => { if(!document.hidden) syncCheck(); });
 
 $('#upReset').onclick = async () => {
-  if(!checkPw()) return;
-  try{ const orig = await (await fetch('data.json', { cache:'no-cache' })).json(); await commit(orig, 'DATA gốc'); }
-  catch(e){ beep(false); toast(e.message, 'err'); }
+  if(!(await unlock())) return;
+  const sc = await askScope({ title: 'Khôi phục DATA gốc', text: 'Đưa DATA về bản gốc đi kèm app. Hãy chọn phạm vi áp dụng:', me: 'Chỉ trên máy này (cá nhân)', sys: 'Toàn hệ thống (mọi người)' });
+  if(!sc) return;
+  try{
+    const orig = await (await fetch('data.json', { cache:'no-cache' })).json();
+    if(sc === 'sys') await commit(orig, 'DATA gốc');
+    else{ PERS = { base: orig, add: [], del: [] }; savePers(); refreshData(); beep(true); toast('Đã dùng DATA gốc trên máy này', 'ok'); }
+  }catch(e){ beep(false); toast(e.message, 'err'); }
 };
 $('#upLink').onclick = async () => {
-  if(!checkPw()) return;
+  if(!(await unlock())) return;
   const link = $('#sheetUrl').value.trim(); if(!link) return toast('Chưa nhập link Google Sheet', 'err');
   const btn = $('#upLink'), old = btn.textContent; btn.disabled = true; btn.textContent = 'Đang tải dữ liệu…';
   try{
     const aoa = await fetchSheet(link);
     store.set('spx_sheet_link', link);
-    await commit(cleanRows(aoa), 'Google Sheet');
+    await startUpdate(cleanRows(aoa), 'Google Sheet');
   }catch(e){ beep(false); toast(e.message, 'err'); }
   btn.disabled = false; btn.textContent = old;
 };
 $('#upGo').onclick = async () => {
-  if(!checkPw()) return;
+  if(!(await unlock())) return;
   const f = $('#fileIn').files[0]; if(!f) return toast('Chưa chọn file', 'err');
   try{
     const buf = await f.arrayBuffer(), ext = (f.name.split('.').pop() || '').toLowerCase();
@@ -1553,20 +1734,311 @@ $('#upGo').onclick = async () => {
     if(['csv', 'tsv', 'txt'].includes(ext)){                         // CSV: tự nhận mã hóa để không lỗi font tiếng Việt
       const t = decodeText(buf); data = cleanRows(parseCSV(t, sniffDelim(t)));
     }else data = rowsFromWorkbook(XLSX.read(new Uint8Array(buf), { type:'array' }));
-    await commit(data, 'File ' + f.name);
+    await startUpdate(data, 'File ' + f.name);
   }catch(e){ beep(false); toast(/^Không|^Máy/.test(e.message) ? e.message : 'Lỗi file: ' + e.message, 'err'); }
 };
 $('#upTpl').onclick = downloadTemplate;
 
+/* ======================================================================
+   Mật khẩu bàn phím số · Xem/chỉnh DATA · Gộp DATA · 2 nhánh (cá nhân / hệ thống)
+   ====================================================================== */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const dtOv = $('#dtOv'), mgOv = $('#mgOv'), pinOv = $('#pinOv'), scpOv = $('#scpOv');
+const savePers = () => store.set('spx_pers', PERS);
+const persKeys = () => new Set(PERS.add.map(r => key4(nk(r))));
+function persSummary(){
+  const a = [], n = PERS.add.length, m = PERS.del.length;
+  if(PERS.base) a.push('DATA cá nhân (thay thế toàn bộ)'); if(n) a.push(`+${n} dòng thêm`); if(m) a.push(`${m} mục đã xóa`);
+  return a.join(' · ');
+}
+async function sysBase(){                                  // DATA hệ thống mới nhất (lấy từ máy chủ để không ghi đè thay đổi của người khác)
+  if(syncOn()){ try{ const r = await remoteRows(); if(r.length) return r; }catch(e){} }
+  return SYS;
+}
+async function commitSystem(list, src){                    // ghi DATA hệ thống, mọi người dùng sẽ nhận (không đóng hộp thoại)
+  const ver = await publishRemote(list, src);
+  SYS = list; store.set('spx_data', list); store.set('spx_data_meta', { src, time: Date.now(), n: list.length, ver });
+  refreshData();
+}
+function refreshData(){                                    // dựng lại DATA hiệu lực sau khi thêm/xóa, không làm mất vị trí đang nhập
+  buildData(eff()); fillProvinces();
+  rows.forEach(r => { resolve(r); syncRow(r); }); resolve(batch);
+  save(); syncCont(); refreshStatus(); renderMeta();
+  if(dtOv.classList.contains('show')) dtRender();
+}
+
+/* ---- Khóa / mở khóa bằng bàn phím số ---- */
+let unlocked = false, pinRes = null, pinBuf = '', pinBusy = false;
+function lockUI(){
+  ['#lockBtn', '#dtLock'].forEach(q => { const b = $(q); if(!b) return;
+    b.classList.toggle('on', unlocked);
+    b.querySelector('.lt').textContent = unlocked ? '🔓 Đã mở khóa · bấm để khóa lại' : '🔒 Nhập mật khẩu để chỉnh sửa'; });
+  if(dtOv.classList.contains('show')) dtRender();
+}
+function setUnlocked(v){ unlocked = v; lockUI(); }
+function pinDraw(){ $('#pinDots').innerHTML = Array.from({ length: PASS.length }, (_, i) => `<i class="${i < pinBuf.length ? 'on' : ''}"></i>`).join(''); }
+function pinClose(ok){ pinOv.classList.remove('show'); const r = pinRes; pinRes = null; pinBusy = false; if(r) r(ok); }
+function askPin(msg){
+  return new Promise(res => {
+    if(pinRes) pinRes(false);
+    pinRes = res; pinBuf = ''; pinBusy = false; $('#pinMsg').textContent = msg || 'Nhập mật khẩu'; pinDraw(); pinOv.classList.add('show');
+  });
+}
+function pinKey(k){
+  if(!pinRes || pinBusy) return;
+  if(navigator.vibrate) navigator.vibrate(8);
+  if(k === 'del') pinBuf = pinBuf.slice(0, -1);
+  else if(k === 'clr') pinBuf = '';
+  else if(/^\d$/.test(k) && pinBuf.length < PASS.length) pinBuf += k;
+  pinDraw();
+  if(pinBuf.length < PASS.length) return;
+  pinBusy = true;
+  if(pinBuf === PASS){ beep(true); setTimeout(() => pinClose(true), 140); }
+  else{
+    beep(false); if(navigator.vibrate) navigator.vibrate([60, 40, 60]);
+    const d = $('#pinDots'); d.classList.add('bad'); toast('Sai mật khẩu', 'err');
+    setTimeout(() => { d.classList.remove('bad'); pinBuf = ''; pinBusy = false; pinDraw(); }, 420);
+  }
+}
+$('#pinPad').onclick = e => { const b = e.target.closest('button[data-k]'); if(b) pinKey(b.dataset.k); };
+$('#pinNo').onclick = () => pinClose(false);
+addEventListener('keydown', e => {                         // bàn phím máy tính: 0-9, Backspace, Esc
+  if(!pinOv.classList.contains('show')) return;
+  if(/^\d$/.test(e.key)) pinKey(e.key); else if(e.key === 'Backspace') pinKey('del'); else if(e.key === 'Escape') pinClose(false); else return;
+  e.preventDefault(); e.stopPropagation();
+}, true);
+async function unlock(){ if(unlocked) return true; const ok = await askPin('Nhập mật khẩu để tiếp tục'); if(ok) setUnlocked(true); return ok; }
+const toggleLock = async () => { if(unlocked) setUnlocked(false); else await unlock(); };
+$('#lockBtn').onclick = toggleLock; $('#dtLock').onclick = toggleLock;
+
+/* ---- Hỏi phạm vi: chỉ máy này (cá nhân) hay toàn hệ thống ---- */
+let scpRes = null;
+function askScope(o){
+  return new Promise(res => {
+    scpRes = res; $('#scpT').textContent = o.title; $('#scpX').textContent = o.text || '';
+    $('#scpMe').textContent = o.me || 'Chỉ trên máy này (cá nhân)';
+    const sy = $('#scpSys'); sy.style.display = syncOn() ? '' : 'none'; sy.textContent = o.sys || 'Toàn hệ thống (mọi người)';
+    scpOv.classList.add('show');
+  });
+}
+const scpDone = v => { scpOv.classList.remove('show'); const r = scpRes; scpRes = null; if(r) r(v); };
+$('#scpMe').onclick = () => scpDone('me'); $('#scpSys').onclick = () => scpDone('sys'); $('#scpNo').onclick = () => scpDone(null);
+
+/* ---- Xem DATA dạng nhánh: Tỉnh -> Deli station -> Ward + Sort code ---- */
+const AR = '<svg class="ar" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+const dtOpen = new Set();
+function treeIndex(){
+  if(TREE) return TREE;
+  const P = new Map();
+  DATA.forEach(d => {
+    let p = P.get(d.pk); if(!p) P.set(d.pk, p = { pk: d.pk, n: d.p, hubs: new Map() });
+    const hk = strip(d.h); let h = p.hubs.get(hk); if(!h) p.hubs.set(hk, h = { hk, h: d.h, wards: [] });
+    h.wards.push(d);
+  });
+  TREE = [...P.values()].sort((a, b) => a.n.localeCompare(b.n, 'vi'));
+  TREE.forEach(p => { p.hl = [...p.hubs.values()].sort((a, b) => a.h.localeCompare(b.h, 'vi', { numeric:true })); p.hl.forEach(h => h.wards.sort((a, b) => a.w.localeCompare(b.w, 'vi', { numeric:true }))); });
+  return TREE;
+}
+function dtRender(){
+  const box = $('#dtTree'); if(!box) return;
+  const q = strip($('#dtQ').value), st = box.scrollTop, pk = persKeys(), LIM = 300;
+  let h = '', nP = 0, nH = 0, nW = 0, shown = 0, cut = 0;
+  const delBtn = (t, d) => unlocked ? `<button class="td" type="button" aria-label="Xóa" data-t="${t}" data-pk="${esc(d.pk)}" data-hk="${esc(d.hk || '')}" data-wk="${esc(d.wk || '')}" data-sk="${esc(d.sk || '')}">${ICO_DEL}</button>` : '';
+  for(const p of treeIndex()){
+    const hubs = [];
+    for(const hb of p.hl){
+      const ws = q ? hb.wards.filter(d => (d.q || (d.q = strip(p.n + ' ' + hb.h + ' ' + d.w + ' ' + d.s))).includes(q)) : hb.wards;
+      if(ws.length) hubs.push({ hb, ws });
+    }
+    if(!hubs.length) continue;
+    const tot = hubs.reduce((a, x) => a + x.ws.length, 0); nP++; nH += hubs.length; nW += tot;
+    const po = !!q || dtOpen.has('p|' + p.pk);
+    h += `<div class="tn p${po ? ' open' : ''}" data-o="p|${esc(p.pk)}">${AR}<span class="nm">${esc(p.n)}</span><span class="ct">${hubs.length} Hub · ${tot} Ward</span>${delBtn('p', { pk: p.pk })}</div>`;
+    if(!po) continue;
+    for(const { hb, ws } of hubs){
+      const ho = !!q || dtOpen.has('h|' + p.pk + '|' + hb.hk);
+      h += `<div class="tn h${ho ? ' open' : ''}" data-o="h|${esc(p.pk)}|${esc(hb.hk)}">${AR}<span class="nm">${esc(hb.h)}</span><span class="ct">${ws.length} Ward</span>${delBtn('h', { pk: p.pk, hk: hb.hk })}</div>`;
+      if(!ho) continue;
+      for(const d of ws){
+        if(q && shown >= LIM){ cut++; continue; } shown++;
+        const k = { pk: d.pk, hk: hb.hk, wk: d.wk, sk: strip(d.s) };
+        h += `<div class="tw"><span class="wn">${esc(d.w)}${pk.has(key4(k)) ? '<span class="bdg">Cá nhân</span>' : ''}</span><code>${esc(d.s)}</code>${delBtn('r', k)}</div>`;
+      }
+    }
+  }
+  if(cut) h += `<div class="hempty">Còn ${cut} dòng nữa, hãy gõ cụ thể hơn để thu hẹp</div>`;
+  if(!h) h = `<div class="hempty">${q ? 'Không tìm thấy dữ liệu khớp' : 'Chưa có DATA'}</div>`;
+  box.innerHTML = h; box.scrollTop = st;
+  $('#dtSum').textContent = q ? `Kết quả: ${nP} tỉnh · ${nH} Deli station · ${nW} Ward` : `Tổng: ${nP} tỉnh · ${nH} Deli station · ${nW} Ward${unlocked ? ' · bấm 🗑 để xóa' : ''}`;
+  dtPersRender();
+}
+function dtPersRender(){
+  const box = $('#dtPers'), s = persSummary();
+  if(!s){ box.innerHTML = ''; return; }
+  let h = `<div class="persbox"><b>Thay đổi cá nhân (chỉ máy này)</b><div class="chips" style="margin-top:6px">`;
+  if(PERS.base) h += '<span class="chip w">Đang dùng DATA cá nhân thay thế toàn bộ</span>';
+  if(PERS.add.length) h += `<span class="chip g">+${PERS.add.length} dòng thêm</span>`;
+  if(PERS.del.length) h += `<span class="chip r">${PERS.del.length} mục đã xóa</span>`;
+  h += '</div>';
+  if(unlocked){
+    PERS.del.slice(0, 40).forEach((d, i) => { h += `<div class="pdel"><span>${esc(d.label || 'Mục đã xóa')}</span><button type="button" data-rs="${i}">Khôi phục</button></div>`; });
+    if(PERS.del.length > 40) h += `<div class="dmeta">…và ${PERS.del.length - 40} mục khác</div>`;
+    h += '<button class="btn b1" id="persClear" type="button">Bỏ mọi thay đổi cá nhân, dùng lại DATA hệ thống</button>';
+  }else h += '<div class="dmeta">Nhập mật khẩu để khôi phục các mục đã xóa.</div>';
+  box.innerHTML = h + '</div>';
+}
+$('#dtPers').onclick = e => {
+  const r = e.target.closest('[data-rs]');
+  if(r){ PERS.del.splice(+r.dataset.rs, 1); savePers(); refreshData(); toast('Đã khôi phục mục này', 'ok'); return; }
+  if(e.target.closest('#persClear')){ PERS = PERS0(); savePers(); refreshData(); beep(true); toast('Đã bỏ mọi thay đổi cá nhân', 'ok'); }
+};
+$('#dtTree').onclick = e => {
+  const b = e.target.closest('.td'); if(b){ e.stopPropagation(); dtDelete(b.dataset); return; }
+  const n = e.target.closest('[data-o]'); if(!n) return;
+  const k = n.dataset.o; if(dtOpen.has(k)) dtOpen.delete(k); else dtOpen.add(k); dtRender();
+};
+let dtT = null; $('#dtQ').addEventListener('input', () => { clearTimeout(dtT); dtT = setTimeout(dtRender, 130); });
+$('#btnTree').onclick = () => { $('#dtQ').value = ''; dtOv.classList.add('show'); lockUI(); dtRender(); };
+$('#dtClose').onclick = () => dtOv.classList.remove('show');
+
+/* ---- Xóa theo từng cấp (cá nhân hoặc hệ thống) ---- */
+function persDelete(rule){
+  PERS.add = PERS.add.filter(r => !delMatch(rule, nk(r)));
+  if((PERS.base || SYS).some(r => delMatch(rule, nk(r))) && !PERS.del.some(d => sameRule(d, rule))) PERS.del.push(rule);
+  savePers(); refreshData();
+}
+async function sysDelete(rule){
+  const base = await sysBase(), list = base.filter(r => !delMatch(rule, nk(r)));
+  if(list.length === base.length) throw new Error('Mục này không có trong DATA hệ thống (có thể là mục bạn tự thêm ở cá nhân)');
+  if(!list.length) throw new Error('Không thể xóa toàn bộ DATA hệ thống');
+  await commitSystem(list, 'Xóa ' + rule.label);
+}
+async function dtDelete(ds){
+  if(!(await unlock())) return;
+  const rule = { t: ds.t, pk: ds.pk, hk: ds.hk || '', wk: ds.wk || '', sk: ds.sk || '' };
+  const aff = DATA.filter(d => delMatch(rule, { pk: d.pk, hk: strip(d.h), wk: d.wk, sk: strip(d.s) }));
+  if(!aff.length) return;
+  const d0 = aff[0];
+  rule.label = rule.t === 'p' ? `Tỉnh ${d0.p}` : rule.t === 'h' ? `Deli station ${d0.h} (${d0.p})` : `Ward ${d0.w} · ${d0.s} (${d0.h}, ${d0.p})`;
+  const what = rule.t === 'p' ? `toàn bộ tỉnh “${d0.p}” (${aff.length} Ward)` : rule.t === 'h' ? `Deli station “${d0.h}” (${aff.length} Ward)` : `Ward “${d0.w}” · Sort code ${d0.s}`;
+  const sc = await askScope({ title: 'Xóa dữ liệu', text: `Bạn sắp xóa ${what}. Hãy chọn phạm vi áp dụng:`, me: 'Xóa chỉ trên máy này (cá nhân)', sys: 'Xóa trên hệ thống (mọi người)' });
+  if(!sc) return;
+  try{
+    if(sc === 'me') persDelete(rule); else await sysDelete(rule);
+    beep(true); toast('Đã xóa: ' + rule.label, 'ok');
+  }catch(e){ beep(false); toast(e.message, 'err'); }
+}
+
+/* ---- Cập nhật từ file/link: xem trước, hỏi khi trùng một phần, chọn nhánh ---- */
+const MG = { rows: [], src: '', mode: 'merge', scope: 'me', base: [], an: null, choice: {} };
+const KIND = { sort: 'Sai Sort code', hub: 'Sai Deli station', ward: 'Sai Ward' };
+async function startUpdate(data, src){
+  if(!data.length) throw new Error('Không có dòng hợp lệ (cần cột A Tỉnh, B Ward, C Deli station, D Sort code)');
+  Object.assign(MG, { rows: data, src, mode: 'merge', scope: 'me', choice: {} });
+  mgOv.classList.add('show'); await mgLoad();
+}
+async function mgLoad(){
+  $('#mgBody').innerHTML = '<div class="hempty">Đang đối chiếu DATA…</div>'; $('#mgOk').disabled = true;
+  try{ MG.base = MG.scope === 'sys' ? await sysBase() : eff(); }
+  catch(e){ MG.scope = 'me'; MG.base = eff(); toast('Không lấy được DATA hệ thống, chuyển sang cá nhân', 'err'); }
+  MG.an = analyze(MG.base, MG.rows); MG.choice = {}; mgRender();
+}
+function mgFields(r, mark){
+  const m = (k, v) => k === mark ? `<mark>${esc(v)}</mark>` : esc(v);
+  return `Ward: ${m('ward', r[1])} · Hub: ${m('hub', r[2])} · Sort: ${m('sort', r[3])}`;
+}
+function mgRender(){
+  const an = MG.an, merge = MG.mode === 'merge';
+  $('#mgSrc').textContent = `${MG.src} · ${MG.rows.length} dòng hợp lệ`;
+  $('#mgMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === MG.mode));
+  $('#mgScope').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === MG.scope));
+  $('#mgScopeBox').style.display = syncOn() ? '' : 'none';
+  let h = '';
+  if(merge){
+    h += `<div class="chips"><span class="chip g">+${an.adds.length} dòng mới</span><span class="chip">${an.same} giống hệt, bỏ qua</span><span class="chip ${an.conf.length ? 'w' : ''}">${an.conf.length} trùng một phần</span>${an.fdup ? `<span class="chip">${an.fdup} dòng lặp trong file</span>` : ''}</div>`;
+    if(an.conf.length){
+      h += '<div class="dmeta" style="margin-top:8px">Các dòng dưới đây trùng một phần với DATA hiện có. Mặc định giữ nguyên hiện tại, hãy chọn dòng bạn muốn áp dụng:</div>';
+      h += '<div class="cfh"><button class="btn b1" type="button" data-bulk="keep">Giữ tất cả hiện tại</button><button class="btn b1" type="button" data-bulk="use">Dùng tất cả của file</button></div>';
+      an.conf.slice(0, 200).forEach((c, i) => {
+        const v = MG.choice[i] || 'keep', both = c.kind !== 'sort';
+        const opt = (val, t, desc) => `<label class="cfo${v === val ? ' sel' : ''}"><input type="radio" name="c${i}" value="${val}" data-i="${i}"${v === val ? ' checked' : ''}><span><b>${t}</b><br>${desc}</span></label>`;
+        h += `<div class="cf"><div class="cft"><span>${esc(c.f[0])} · ${esc(c.f[1])}</span><span class="kd">${KIND[c.kind]}</span></div>`
+          + opt('keep', 'Giữ hiện tại', mgFields(c.old, c.kind))
+          + opt('use', 'Dùng của file' + (both ? ' (thay dòng cũ)' : ''), mgFields(c.f, c.kind))
+          + (both ? opt('both', 'Giữ cả hai', 'Thêm dòng của file, giữ nguyên dòng cũ') : '') + '</div>';
+      });
+      if(an.conf.length > 200) h += `<div class="dmeta">Đang hiện 200/${an.conf.length} mục. Các nút chọn nhanh vẫn áp dụng cho tất cả.</div>`;
+    }
+  }else{
+    const st = repStats(MG.base, MG.rows);
+    h += `<div class="chips"><span class="chip g">+${st.add} dòng mới</span><span class="chip">${st.keep} giữ nguyên</span><span class="chip r">${st.del} dòng sẽ bị xóa</span></div><div class="dmeta">Toàn bộ DATA hiện tại sẽ được thay bằng nội dung file. Các dòng không có trong file sẽ mất.</div>`;
+  }
+  $('#mgBody').innerHTML = h; mgSync();
+}
+function mgSync(){
+  const merge = MG.mode === 'merge', sys = MG.scope === 'sys' && syncOn(), ok = $('#mgOk'); let n = 1, txt = '';
+  if(merge){ const p = planMerge(MG.an, MG.choice); n = p.adds.length + p.repl.length; txt = n ? `Sẽ thêm ${p.adds.length} dòng · cập nhật ${p.repl.length} dòng` : 'Không có thay đổi nào để áp dụng'; }
+  else{ const st = repStats(MG.base, MG.rows); txt = `Thay toàn bộ: +${st.add} mới · −${st.del} bị xóa · ${st.keep} giữ nguyên`; }
+  $('#mgSum').textContent = txt; ok.disabled = !n;
+  ok.className = 'btn ' + (sys ? 'bd' : 'b2'); ok.textContent = sys ? 'Áp dụng cho TOÀN HỆ THỐNG' : 'Áp dụng trên máy này';
+}
+$('#mgMode').onclick = e => { const b = e.target.closest('button'); if(b){ MG.mode = b.dataset.v; mgRender(); } };
+$('#mgScope').onclick = async e => { const b = e.target.closest('button'); if(b && b.dataset.v !== MG.scope){ MG.scope = b.dataset.v; await mgLoad(); } };
+$('#mgBody').onclick = e => {
+  const b = e.target.closest('[data-bulk]'); if(!b) return;
+  MG.an.conf.forEach((_, i) => { MG.choice[i] = b.dataset.bulk; }); mgRender();
+};
+$('#mgBody').onchange = e => {
+  const r = e.target.closest('input[type=radio]'); if(!r) return;
+  MG.choice[+r.dataset.i] = r.value;
+  r.closest('.cf').querySelectorAll('.cfo').forEach(l => l.classList.toggle('sel', l.querySelector('input').checked)); mgSync();
+};
+$('#mgNo').onclick = () => mgOv.classList.remove('show');
+function persMerge(plan){                                   // nhánh cá nhân: ghi vào lớp phủ
+  plan.repl.forEach(({ old, nw }) => {
+    const k = nk(old), rule = { t:'r', pk:k.pk, hk:k.hk, wk:k.wk, sk:k.sk };
+    PERS.add = PERS.add.filter(r => key4(nk(r)) !== key4(k));
+    if(!PERS.del.some(d => sameRule(d, rule))) PERS.del.push(rule);
+    PERS.add.push(nw);
+  });
+  const ex = new Set(PERS.add.map(r => key4(nk(r))));
+  plan.adds.forEach(r => { const k = key4(nk(r)); if(!ex.has(k)){ ex.add(k); PERS.add.push(r); } });
+}
+$('#mgOk').onclick = async () => {
+  const btn = $('#mgOk'), old = btn.textContent, sys = MG.scope === 'sys' && syncOn(); btn.disabled = true; btn.textContent = 'Đang áp dụng…';
+  try{
+    if(MG.mode === 'replace'){
+      if(sys){ mgOv.classList.remove('show'); await commit(MG.rows, MG.src); return; }
+      PERS = { base: MG.rows.slice(), add: [], del: [] }; savePers(); refreshData();
+      toast(`Đã thay toàn bộ DATA trên máy này (${MG.rows.length} dòng)`, 'ok');
+    }else{
+      const plan = planMerge(MG.an, MG.choice), msg = `Đã thêm ${plan.adds.length} · cập nhật ${plan.repl.length} dòng`;
+      if(sys) await commitSystem(applyPlanToList(MG.base, plan), 'Gộp ' + MG.src);
+      else{ persMerge(plan); savePers(); refreshData(); }
+      toast(msg + (sys ? ' (toàn hệ thống)' : ' (máy này)'), 'ok');
+    }
+    mgOv.classList.remove('show'); beep(true);
+  }catch(e){ beep(false); toast(e.message || 'Lỗi cập nhật', 'err'); }
+  btn.textContent = old; mgSync();
+};
+
 /* ---------- Copy tất cả mã SPX (mỗi mã một dòng) ---------- */
-$('#btnCopy').onclick = async () => {
-  const list = rows.filter(r => r.track).map(r => r.track);
-  if(!list.length) return toast('Chưa có mã SPX nào', 'err');
-  const text = list.join('\n');
+async function copyText(text){
   try{ await navigator.clipboard.writeText(text); }
   catch(e){ const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(_){} ta.remove(); }
   if(navigator.vibrate) navigator.vibrate(40);
-  toast(`Đã sao chép ${list.length} mã SPX`, 'ok');
+}
+$('#btnCopy').onclick = async () => {
+  const list = rows.filter(r => r.track).map(r => r.track);
+  if(!list.length) return toast('Chưa có mã SPX nào', 'err');
+  await copyText(list.join('\n')); toast(`Đã sao chép ${list.length} mã SPX`, 'ok');
+};
+let lastCodes = [];                                         // các mã đã nhập ở lần xuất file gần nhất
+$('#dCopy').onclick = async () => {
+  if(!lastCodes.length) return toast('Chưa có mã SPX nào', 'err');
+  await copyText(lastCodes.join('\n')); toast(`Đã sao chép ${lastCodes.length} mã SPX`, 'ok');
+  const b = $('#dCopy'), t = b.querySelector('.ct2'), old = t.textContent; b.classList.add('done'); t.textContent = 'Đã sao chép ✓';
+  setTimeout(() => { b.classList.remove('done'); t.textContent = old; }, 1600);
 };
 
 /* ---------- Nút nổi Quét mã (góc dưới trái) ---------- */
@@ -1661,6 +2133,7 @@ $('#btnDone').onclick = () => {
   const name = `order_pool_mass_update_template_vn_with_optional_ward_${ts}.xlsx`;
   const buf = XLSX.write(wb, {bookType:'xlsx', type:'array'});
   lastFile = new File([buf], name, {type: XLSX_MIME});
+  lastCodes = filled.map(r => r.track); $('#dCopy .ct2').textContent = `Sao chép tất cả SPX Tracking Number (${lastCodes.length})`;
   downloadFile(lastFile);
   DB.add({ name, time: d.getTime(), count: filled.length, buf }).then(renderHistory).catch(() => {});
   beep(true);

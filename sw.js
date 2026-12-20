@@ -1,4 +1,4 @@
-const V = 'spx-scan-v12';
+const V = 'spx-scan-v13';
 const SHELL = ['./', 'index.html', 'manifest.json', 'config.js', 'data.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'games.js', 'games_b.js', 'games_c.js', 'games_d.js', 'games_e.js', 'ocean_data.js', 'ocean_art.js', 'ocean.js', 'ocean_ui.js', 'fx.js', 'mascot.js', 'ting_spx.mp3'];
 const EXTRA = [
   'https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js',
