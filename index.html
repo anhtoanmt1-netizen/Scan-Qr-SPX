@@ -369,11 +369,11 @@ html.fl body.gamemode #scr{padding-bottom:36px}
 .pdots.bad i{border-color:var(--err);background:var(--err)}
 .pdots.bad{animation:pinshake .4s}
 @keyframes pinshake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pad button{height:58px;border-radius:16px;background:var(--input);border:1.5px solid var(--line);color:var(--text);font-size:23px;font-weight:800;transition:.12s;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;user-select:none}
-.pad button:active{transform:scale(.93);background:var(--brand);color:#fff;border-color:var(--brand)}
-.pad button.fn{font-size:13px;color:var(--muted);font-weight:700}
-.pad svg{width:24px;height:24px}
+.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pinpad button{height:58px;border-radius:16px;background:var(--input);border:1.5px solid var(--line);color:var(--text);font-size:23px;font-weight:800;transition:.12s;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;user-select:none}
+.pinpad button:active{transform:scale(.93);background:var(--brand);color:#fff;border-color:var(--brand)}
+.pinpad button.fn{font-size:13px;color:var(--muted);font-weight:700}
+.pinpad svg{width:24px;height:24px}
 .bd{background:var(--err);color:#fff;box-shadow:0 6px 16px rgba(217,48,37,.35)}
 .btn:disabled{opacity:.45;pointer-events:none}
 .cpy.done{background:rgba(26,158,92,.15);color:var(--ok)}
@@ -630,7 +630,7 @@ mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px
     <h3><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Nhập mật khẩu</h3>
     <p id="pinMsg" style="text-align:center;word-break:normal"></p>
     <div class="pdots" id="pinDots"></div>
-    <div class="pad" id="pinPad">
+    <div class="pinpad" id="pinPad">
       <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
       <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
       <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
