@@ -707,6 +707,7 @@ Object.assign(EN, {"Copy": "Copy", "Tự nhảy sang hàng mới khi nhập đ�
 Object.assign(EN, {"Hướng màn hình": "Screen orientation", "Tự động": "Auto", "Dọc": "Portrait", "Ngang": "Landscape", "Đã chuyển sang màn hình ngang": "Switched to landscape", "Đã chuyển sang màn hình dọc": "Switched to portrait", "Đã chuyển về chế độ tự động xoay": "Back to auto-rotate"});
 Object.assign(EN, {"Tính năng nâng cao (cần mật khẩu)": "Advanced features (password required)", "Nhập mật khẩu để mở khóa": "Enter password to unlock", "Mở khóa": "Unlock", "Giao diện động đang bị khóa. Nhập mật khẩu để bật.": "Dynamic look is locked. Enter the password to enable it.", "Giao diện trò chơi đang bị khóa. Nhập mật khẩu để bật.": "Game interface is locked. Enter the password to enable it.", "Đã mở khóa Giao diện động": "Dynamic look unlocked", "Đã mở khóa Giao diện trò chơi": "Game interface unlocked", "Đã khóa Giao diện động, trở về giao diện mặc định": "Dynamic look locked, back to the default look", "Đã khóa Giao diện trò chơi": "Game interface locked", "Mật khẩu": "Password"});
 Object.assign(EN, {"Tải file mẫu (.xlsx)": "Download template (.xlsx)", "Mẫu có sẵn dòng Mô tả + Ví dụ cho từng cột; app tự bỏ qua các dòng này khi cập nhật.": "The template includes a Description + Example row for each column; the app ignores these rows when updating.", "Đã tải file mẫu": "Template downloaded"});
+Object.assign(EN, {"Hãy chọn Ward chung ở mục Quét liên tục để tự điền": "Choose the shared Ward in Continuous scan to auto-fill"});
 const EN_RE = [
   [/^Đã sao chép (\d+) mã SPX$/, (m, a) => 'Copied ' + a + ' SPX codes'],
   [/^(.+) · (\d+) dòng$/, (m, a, b) => a + ' · ' + b + ' rows'],
@@ -1014,19 +1015,48 @@ function renderRow(r){
         <div class="iw"><input class="wd" type="text" autocomplete="off" placeholder="Gõ tên phường/xã (không cần dấu)"><button class="x" type="button" aria-label="Xóa Ward">${ICO_X}</button></div></div>
       <div class="two"><div><label class="l">${IC_BLD}Hub Name <span style="text-transform:none;font-weight:600">· chạm để chọn</span></label><div class="hubw"><input class="hb" readonly placeholder="Chạm để chọn Hub → Ward" aria-label="Chọn Hub Name"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div><div><label class="l">${IC_TAG}Sort Code New</label><input class="sc" readonly tabindex="-1"></div></div>
     </div>`;
+  let committed = '';
   const tk = el.querySelector('.tk'), wd = el.querySelector('.wd'), hb = el.querySelector('.hb'), sc = el.querySelector('.sc'), iw = el.querySelector('.iw');
   tk.value = r.track; wd.value = r.ward; hb.value = r.hub; sc.value = r.sort; iw.classList.toggle('has', !!r.ward);
   el.querySelector('.iwt').classList.toggle('has', !!r.track);
   el.querySelector('.tx').onclick = () => {          // xóa mã nhập sai
-    tk.value = r.track = ''; save(); refreshStatus(); tk.focus({preventScroll:true});
+    tk.value = r.track = ''; committed = ''; save(); refreshStatus(); tk.focus({preventScroll:true});
   };
 
-  tk.addEventListener('input', () => { r.track = cleanTrack(tk.value); save(); refreshStatus(); });
-  tk.addEventListener('change', () => {
+  /* Quét liên tục: bắn/nhập xong mã SPX -> tự điền Ward chung (Hub, Sort code) rồi nhảy sang ô SPX kế tiếp */
+  let filling = false;
+  const contFill = () => {
+    if(filling) return true;                           // chuyển focus làm ô cũ kích hoạt 'change' lần nữa -> bỏ qua
+    if(!contOn || !batch.hub || !r.track || isDup(r)) return false;
+    filling = true; try{ return contFillRun(); } finally{ filling = false; }
+  };
+  const contFillRun = () => {
+    if(!r.ward || !r.hub){ r.ward = batch.ward; r.hub = batch.hub; r.sort = batch.sort; }   // không đè Ward bạn đã tự chọn riêng cho hàng này
+    syncRow(r); save(); refreshStatus();
+    const i = rows.findIndex(x => x.id === r.id);
+    const nr = rows.slice(i + 1).find(x => !x.track) || addRow();                           // hàng trống kế tiếp, hoặc tạo hàng mới
+    const ne = rowEl(nr.id); if(!ne) return true;
+    const nt = ne.querySelector('.tk'); nt.focus({ preventScroll:true }); goTo(ne);
+    return true;
+  };
+  const commitTrack = () => {
     tk.value = r.track = cleanTrack(tk.value); save(); refreshStatus();
-    if(r.track){ if(isDup(r)){ beep(false); toast('Mã SPX bị trùng: ' + r.track, 'err'); } else beep(true); }
+    if(!r.track) return false;
+    if(isDup(r)){ if(committed !== r.track){ committed = r.track; beep(false); toast('Mã SPX bị trùng: ' + r.track, 'err'); } return false; }
+    if(committed !== r.track){ committed = r.track; beep(true); }
+    return contFill();
+  };
+  tk.addEventListener('input', () => { committed = ''; r.track = cleanTrack(tk.value); save(); refreshStatus(); });
+  tk.addEventListener('change', commitTrack);
+  tk.addEventListener('paste', () => setTimeout(() => { if(contOn && batch.hub) commitTrack(); }, 0));
+  tk.addEventListener('keydown', e => {
+    if(e.key !== 'Enter') return;
+    e.preventDefault();
+    tk.value = r.track = cleanTrack(tk.value); if(!r.track) return;
+    if(contOn && batch.hub){ commitTrack(); return; }                  // đã có Ward chung: tự điền + sang ô tiếp theo
+    if(contOn) toast('Hãy chọn Ward chung ở mục Quét liên tục để tự điền', 'info');
+    tk.blur(); wd.focus({ preventScroll:true });
   });
-  tk.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); if(r.track){ tk.blur(); wd.focus({preventScroll:true}); } } });
   el.querySelector('.scan').onclick = () => openScanner(r.id);
   el.querySelector('.del').onclick = () => {
     const i = rows.findIndex(x => x.id === r.id);

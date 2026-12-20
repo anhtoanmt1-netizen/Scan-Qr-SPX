@@ -44,3 +44,7 @@
 **Âm báo khi nhập thành công**
 - Mặc định là file `ting_spx.mp3` (tùy chọn “1. Mặc định” trong Cài đặt). Các âm 2, 3 và tắt âm giữ nguyên. Âm lỗi vẫn là tiếng cảnh báo tổng hợp.
 - `sw.js` đã cache file này (phiên bản cache `spx-scan-v12`).
+
+**Quét liên tục + Ward chung (nhập/bắn mã vào ô SPX)**
+- Khi bật Quét liên tục và Ward chung đã khớp Hub, bắn hoặc nhập mã vào ô SPX Tracking Number rồi nhấn Enter (máy bắn mã), dán mã, hoặc rời ô: app tự điền Ward, Hub, Sort code của Ward chung và chuyển con trỏ sang ô SPX của hàng trống kế tiếp (tự tạo hàng mới nếu hết).
+- Mã trùng thì báo lỗi, không điền, không chuyển hàng. Hàng đã tự chọn Ward riêng thì giữ nguyên Ward đó.
