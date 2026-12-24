@@ -61,7 +61,7 @@
 
 **Hai nhánh áp dụng**
 - **Cá nhân (máy này)**: lưu ở `localStorage` (`spx_pers`) dưới dạng lớp phủ lên DATA hệ thống (thêm / xóa / thay thế toàn bộ). DATA hệ thống cập nhật sau đó thì thay đổi cá nhân vẫn được giữ. Có thể khôi phục từng mục đã xóa hoặc bỏ mọi thay đổi cá nhân.
-- **Hệ thống (mọi người)**: ghi lên Firebase, mọi máy nhận qua cơ chế đồng bộ sẵn có. Chỉ hiện khi `SYNC_URL` trong `config.js` có giá trị. Trước khi ghi, app lấy DATA mới nhất từ máy chủ để không ghi đè thay đổi của người khác.
+- **Hệ thống (mọi người)**: ghi lên **Google Sheet** (qua Google Apps Script, xem mục “Đồng bộ bằng Google Sheet” bên dưới), mọi máy tự nhận DATA mới. Chỉ hiện khi `SHEET_URL` trong `config.js` có giá trị. Trước khi ghi, app lấy DATA mới nhất từ Sheet để không ghi đè thay đổi của người khác.
 
 **Xóa** theo từng cấp: cả tỉnh, cả Deli station, hoặc từng dòng Ward + Sort code, rồi chọn nhánh.
 
@@ -70,3 +70,31 @@
 - cùng Tỉnh + Ward + Sort code nhưng **sai Deli station**;
 - cùng Tỉnh + Deli station + Sort code (mã riêng của một Ward) nhưng **sai Ward**.
 Có nút chọn nhanh “Giữ tất cả hiện tại” / “Dùng tất cả của file”. Dòng giống hệt được bỏ qua.
+
+---
+
+## Cập nhật DATA gốc (20/12/2026)
+
+`data.json` được tạo lại từ `9c2.xlsx`, sheet ẩn `SC_RUN` (bản “Phiên bản 19/12/2026 09:55”, 6.142 dòng, checksum SHA-256 khớp với `SC_CONFIG`). Định dạng không đổi: `[Tỉnh, Ward, Deli station, Sort code]`.
+- Cột District không có trong định dạng của app nên được bỏ.
+- Đã loại 8 dòng trùng hệt (còn 6.134 dòng, trong đó 86 Ward chưa có Hub/Sort được giữ với ô trống như trước, app tự bỏ qua).
+- Tên Ward chuẩn hóa Unicode NFC; các giá trị khác giữ nguyên như nguồn.
+- 14 Sort code khác nhau giữa `SC_RUN` và sheet “Dự phòng” đã lấy theo `SC_RUN`.
+
+---
+
+## Đồng bộ bằng Google Sheet (thay cho Firebase)
+
+Link Google Sheet một mình chỉ cho *đọc*; để app *ghi* được cần một cầu nối nhỏ là Google Apps Script gắn vào chính Sheet. Cài một lần:
+
+1. Mở Google Sheet → **Tiện ích mở rộng → Apps Script**, dán toàn bộ `google-apps-script/Code.gs`, bấm Lưu.
+2. Chạy hàm **`setup`** một lần (cấp quyền khi Google hỏi). Script tạo 2 tab riêng `SPX_DATA` (DATA) và `SPX_META` (phiên bản), không đụng tới các tab bạn đang có.
+3. **Triển khai → Ứng dụng web**: *Thực thi với tư cách: Tôi*, *Ai có quyền truy cập: Bất kỳ ai* → sao chép URL kết thúc bằng `/exec`.
+4. Dán URL vào `config.js`: `SHEET_URL: 'https://script.google.com/macros/s/.../exec'`.
+5. Mở app → Cập nhật DATA → mở khóa → **Đẩy DATA hiện tại lên Google Sheet** (làm một lần để khởi tạo).
+
+Cách hoạt động:
+- Tab `SPX_DATA` là bản DATA dùng chung (cột A Tỉnh · B Ward · C Deli station · D Sort code). Mọi thao tác nhánh Hệ thống (xóa, gộp, thay thế) ghi vào đây.
+- Có thể **sửa trực tiếp** trên Sheet: sửa ô xong, các máy tự nhận DATA mới (trigger `onEdit`). Nếu xóa nguyên hàng thì dùng menu **SPX Express → Báo app tải DATA mới**.
+- Mật khẩu ghi được kiểm tra ngay trong script (`PASSWORD` trong `Code.gs`, phải trùng với app). Ai có URL `/exec` đều *đọc* được DATA, nhưng *ghi* phải có mật khẩu.
+- Sau khi sửa `Code.gs` phải **Deploy → Manage deployments → Edit → New version** (URL giữ nguyên).

@@ -522,6 +522,7 @@ mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px
     <button class="btn b1" id="upTpl" type="button">Tải file mẫu (.xlsx)</button>
     <div class="dmeta">Mẫu có sẵn dòng Mô tả + Ví dụ cho từng cột; app tự bỏ qua các dòng này khi cập nhật. Sau khi chọn file, app sẽ cho xem trước và hỏi khi có dòng trùng một phần.</div>
     <div class="dmeta" id="syncNote" style="font-weight:700"></div>
+    <button class="btn b1" id="btnSeed" type="button" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Đẩy DATA hiện tại lên Google Sheet</button>
     <div class="dmeta" id="dataMeta"></div>
     <div class="dmeta" id="persNote" style="font-weight:700;color:var(--brand)"></div>
     <div class="dmeta">Cột: A Tỉnh · B Ward · C Deli station · D Sort code. Sheet cần chia sẻ “Bất kỳ ai có đường liên kết” (Người xem).</div>
@@ -1657,24 +1658,27 @@ async function fetchSheet(link){
 }
 $('#btnUp').onclick = () => {
   setUnlocked(false); $('#fileIn').value = ''; $('#sheetUrl').value = store.get('spx_sheet_link', '');
-  renderMeta(); $('#syncNote').textContent = syncOn() ? 'Đồng bộ toàn hệ thống: BẬT – DATA mới sẽ áp dụng cho mọi người dùng' : 'Đồng bộ toàn hệ thống: CHƯA BẬT (xem config.js) – DATA chỉ áp dụng trên máy này';
+  $('#btnSeed').style.display = syncOn() ? '' : 'none'; renderMeta(); $('#syncNote').textContent = syncOn() ? 'Đồng bộ toàn hệ thống: BẬT (Google Sheet) – DATA mới sẽ áp dụng cho mọi người dùng' : 'Đồng bộ toàn hệ thống: CHƯA BẬT (xem config.js) – DATA chỉ áp dụng trên máy này';
   upOv.classList.add('show');
 };
 $('#upClose').onclick = () => { upOv.classList.remove('show'); setUnlocked(false); };
-/* ---------- Đồng bộ DATA toàn hệ thống (Firebase Realtime Database, cấu hình trong config.js) ---------- */
-const SYNC = String((window.SPX_CONFIG && window.SPX_CONFIG.SYNC_URL) || '').replace(/\/+$/, '');
-const syncOn = () => !!SYNC;
-async function remoteMeta(){ const r = await fetch(`${SYNC}/spx/meta.json`, { cache:'no-store' }); if(!r.ok) throw new Error('meta'); return r.json(); }
-async function remoteRows(){ const r = await fetch(`${SYNC}/spx/data.json`, { cache:'no-store' }); if(!r.ok) throw new Error('data'); const t = await r.json(); return t ? JSON.parse(t) : []; }
-async function publishRemote(data, src){
-  const ver = Date.now(); let res;
+/* ---------- Đồng bộ DATA toàn hệ thống: Google Sheet qua Google Apps Script (cấu hình SHEET_URL trong config.js) ---------- */
+const SYNC = String((window.SPX_CONFIG && window.SPX_CONFIG.SHEET_URL) || '').trim();
+const syncOn = () => /^https:\/\/\S+\/exec(\?.*)?$/.test(SYNC);
+async function sheetCall(params, body){
+  const url = SYNC + (SYNC.includes('?') ? '&' : '?') + new URLSearchParams({ ...params, t: Date.now() });
+  let r;
   try{
-    res = await fetch(`${SYNC}/spx.json`, { method:'PUT', headers:{ 'Content-Type':'application/json' },
-      body: JSON.stringify({ meta:{ ver, src, n:data.length, time:ver }, data: JSON.stringify(data), pw: PASS }) });
-  }catch(e){ throw new Error('Không kết nối được máy chủ đồng bộ'); }
-  if(!res.ok) throw new Error(res.status === 401 || res.status === 403 ? 'Máy chủ từ chối ghi DATA (kiểm tra Rules)' : 'Không kết nối được máy chủ đồng bộ');
-  return ver;
+    // POST dùng text/plain để là "yêu cầu đơn giản" (không bị chặn preflight CORS của Apps Script)
+    r = await fetch(url, body ? { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body) } : { cache:'no-store' });
+  }catch(e){ throw new Error('Không kết nối được Google Sheet đồng bộ'); }
+  let j; try{ j = await r.json(); }catch(e){ throw new Error('Google Sheet không trả về dữ liệu hợp lệ (kiểm tra đã Deploy Web app với quyền “Bất kỳ ai”)'); }
+  if(!j || !j.ok) throw new Error(j && j.error ? j.error : 'Google Sheet từ chối yêu cầu');
+  return j;
 }
+async function remoteMeta(){ return (await sheetCall({ action:'meta' })).meta; }
+async function remoteRows(){ return (await sheetCall({ action:'data' })).rows || []; }
+async function publishRemote(data, src){ return (await sheetCall({ action:'save' }, { action:'save', pw: PASS, src, rows: data })).ver; }
 let cdT = null, cdBusy = false;
 function showCountdown(data, src, ver, msg){            // đếm ngược 5 giây rồi nạp DATA mới
   clearInterval(cdT); cdBusy = true; let n = 5; const fg = $('#cdFg');
@@ -1738,6 +1742,19 @@ $('#upGo').onclick = async () => {
   }catch(e){ beep(false); toast(/^Không|^Máy/.test(e.message) ? e.message : 'Lỗi file: ' + e.message, 'err'); }
 };
 $('#upTpl').onclick = downloadTemplate;
+$('#btnSeed').onclick = async () => {
+  if(!syncOn()) return;
+  if(!(await unlock())) return;
+  let ex = '';
+  try{ const m = await remoteMeta(); if(m && m.n) ex = ` Trên Google Sheet đang có ${m.n} dòng, bản đó sẽ bị thay.`; }
+  catch(e){ beep(false); return toast(e.message, 'err'); }
+  const sc = await askScope({ title: 'Đẩy DATA lên Google Sheet', text: `Ghi DATA hệ thống hiện tại (${SYS.length} dòng) lên Google Sheet, mọi người dùng sẽ nhận bản này.` + ex, sys: 'Đẩy lên Google Sheet', noMe: true });
+  if(sc !== 'sys') return;
+  const b = $('#btnSeed'), old = b.innerHTML; b.disabled = true;
+  try{ await commitSystem(SYS, 'Đẩy DATA lên Google Sheet'); beep(true); toast(`Đã ghi ${SYS.length} dòng lên Google Sheet`, 'ok'); }
+  catch(e){ beep(false); toast(e.message, 'err'); }
+  b.disabled = false; b.innerHTML = old;
+};
 
 /* ======================================================================
    Mật khẩu bàn phím số · Xem/chỉnh DATA · Gộp DATA · 2 nhánh (cá nhân / hệ thống)
@@ -1816,7 +1833,7 @@ let scpRes = null;
 function askScope(o){
   return new Promise(res => {
     scpRes = res; $('#scpT').textContent = o.title; $('#scpX').textContent = o.text || '';
-    $('#scpMe').textContent = o.me || 'Chỉ trên máy này (cá nhân)';
+    const me = $('#scpMe'); me.style.display = o.noMe ? 'none' : ''; me.textContent = o.me || 'Chỉ trên máy này (cá nhân)';
     const sy = $('#scpSys'); sy.style.display = syncOn() ? '' : 'none'; sy.textContent = o.sys || 'Toàn hệ thống (mọi người)';
     scpOv.classList.add('show');
   });
