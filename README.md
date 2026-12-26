@@ -98,3 +98,17 @@ Cách hoạt động:
 - Có thể **sửa trực tiếp** trên Sheet: sửa ô xong, các máy tự nhận DATA mới (trigger `onEdit`). Nếu xóa nguyên hàng thì dùng menu **SPX Express → Báo app tải DATA mới**.
 - Mật khẩu ghi được kiểm tra ngay trong script (`PASSWORD` trong `Code.gs`, phải trùng với app). Ai có URL `/exec` đều *đọc* được DATA, nhưng *ghi* phải có mật khẩu.
 - Sau khi sửa `Code.gs` phải **Deploy → Manage deployments → Edit → New version** (URL giữ nguyên).
+
+---
+
+## Cập nhật: hướng màn hình, khóa ô SPX, bộ quét mã nâng cao
+
+**Hướng màn hình “Dọc”**: trình duyệt chỉ cho khóa hướng khi ở toàn màn hình hoặc app đã cài (PWA). Khi không khóa được mà máy vẫn xoay ngang, app tự xoay ngược nội dung 90° (`html.fp`) để bố cục luôn là dọc, giống khóa hướng thật (cầm máy dọc lên là hiển thị bình thường). Chỉ áp dụng cho thiết bị cảm ứng, không xoay màn hình máy tính.
+
+**Ô SPX Tracking Number**: sau khi nhập xong (Enter, rời ô, dán) hoặc quét, ô bị **khóa**; chỉ sửa được bằng nút ✕ (xóa) rồi nhập/quét lại. Bấm nút quét ở hàng đã có mã sẽ **hỏi xác nhận** trước khi thay mã. Mã trùng thì không khóa để sửa lại. Hàng đã lưu từ trước cũng được khóa khi mở lại.
+
+**Bộ quét mã**
+- Hỗ trợ QR, Code 128/39/93, Codabar, EAN-13/8, UPC-A/E, ITF, DataMatrix, Aztec, PDF417 (quét gốc của máy khi có `BarcodeDetector`, chỉ bật đúng các loại máy hỗ trợ) và thêm DataBar khi dùng ZXing.
+- Chính xác: mã đúng cấu trúc SPX hoặc mã 2D (có sửa lỗi) nhận ngay; mã vạch 1D lạ phải đọc **khớp 2 lần liên tiếp** (trong 1,5 giây) mới nhận.
+- Nhanh: 30 khung hình/giây khi quét gốc, 18 khi dùng ZXing; camera 1920×1080, lấy nét liên tục; khung quét rộng hơn. Nếu quét gốc khởi động lỗi, app tự lùi về ZXing.
+- Nút **Quét từ ảnh**: đọc mã từ ảnh chụp/ảnh trong máy (thử quét gốc, rồi ZXing với ảnh gốc, ảnh thu nhỏ và ảnh tăng tương phản).

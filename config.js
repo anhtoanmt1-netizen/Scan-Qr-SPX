@@ -16,5 +16,5 @@
    Để trống SHEET_URL = DATA chỉ áp dụng trên máy đã cập nhật (nhánh Hệ thống bị ẩn).
    ============================================================ */
 window.SPX_CONFIG = {
-  SHEET_URL: 'https://docs.google.com/spreadsheets/d/18rf0znf83jp37peMRuGwsHUuyvDUUwMMs6xR8P-CtmE/edit?gid=0#gid=0'
+  SHEET_URL: ''
 };

@@ -295,6 +295,8 @@ body.gamemode{padding-bottom:36px}
 .iwt{position:relative;flex:1;min-width:0}
 .iwt input{padding-right:38px}
 .iwt.has .x{display:grid}
+.iwt.tklock input{background:var(--sel);color:var(--text);font-weight:800;letter-spacing:.2px}
+.iwt.tklock .x{background:rgba(217,48,37,.14);color:var(--err)}
 .rs.cp{background:rgba(var(--navy-rgb),.1);color:var(--navy)}
 [data-theme="dark"] .rs.cp{background:rgba(255,255,255,.12);color:#fff}
 #cdOv{z-index:75}
@@ -351,6 +353,13 @@ html.fl body{padding:0}
 html.fl #app{position:fixed;left:0;top:0;width:var(--H,100vh);height:var(--W,100vw);transform-origin:0 0;transform:translateX(var(--W,100vw)) rotate(90deg);overflow:hidden;background:var(--bg)}
 html.fl #scr{position:absolute;left:0;top:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:66px}
 html.fl body.gamemode #scr{padding-bottom:36px}
+/* Ép màn hình dọc (html.fp): khi máy xoay ngang mà trình duyệt không cho khóa hướng, app tự xoay ngược 90° để luôn giữ bố cục dọc cố định */
+html.fp,html.fp body{height:100%;overflow:hidden;margin:0}
+html.fp body{padding:0}
+html.fp #app{position:fixed;left:0;top:0;width:var(--H,100vh);height:var(--W,100vw);transform-origin:0 0;transform:translateY(var(--H,100vh)) rotate(-90deg);overflow:hidden;background:var(--bg)}
+html.fp[data-ang="270"] #app{transform:translateX(var(--W,100vw)) rotate(90deg)}
+html.fp #scr{position:absolute;left:0;top:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+html.fp body.gamemode #scr{padding-bottom:36px}
 .seg.s3{grid-template-columns:repeat(3,1fr)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -497,8 +506,11 @@ mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px
     <div class="rdw" id="rdw"><div id="reader"></div><div class="vf"><i class="sline"></i></div></div>
     <div class="sc-tools" id="scTools" hidden>
       <button class="tool" id="tTorch" type="button" hidden><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>Đèn</button>
+      <button class="tool" id="tPhoto" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10.500" r="1.800"/><path d="M21 16l-5-5-8 8"/></svg>Quét từ ảnh</button>
       <button class="tool" id="tZoom" type="button" hidden><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg><span id="zTxt">Zoom 1×</span></button>
     </div>
+    <input type="file" id="photoIn" accept="image/*" hidden>
+    <div id="readerFile" style="display:none"></div>
     <div class="sc-tip">Chạm vào khung hình để lấy nét lại · giữ mã trong khung</div>
     <div class="sc-info" id="scInfo"></div>
     <div class="sc-last" id="scLast"></div>
@@ -643,6 +655,15 @@ mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px
 </div>
 
 <!-- Chọn phạm vi: cá nhân / hệ thống -->
+<div class="ov" id="cfOv" style="z-index:75">
+  <div class="modal">
+    <h3 id="cfT"></h3>
+    <p id="cfX" style="word-break:normal"></p>
+    <button class="btn b3" id="cfOk" type="button"></button>
+    <button class="btn b1" id="cfNo" type="button"></button>
+  </div>
+</div>
+
 <div class="ov" id="scpOv" style="z-index:70">
   <div class="modal">
     <h3 id="scpT"></h3>
@@ -827,6 +848,7 @@ Object.assign(EN, {"Tính năng nâng cao (cần mật khẩu)": "Advanced featu
 Object.assign(EN, {"Tải file mẫu (.xlsx)": "Download template (.xlsx)", "Mẫu có sẵn dòng Mô tả + Ví dụ cho từng cột; app tự bỏ qua các dòng này khi cập nhật.": "The template includes a Description + Example row for each column; the app ignores these rows when updating.", "Đã tải file mẫu": "Template downloaded"});
 Object.assign(EN, {"Hãy chọn Ward chung ở mục Quét liên tục để tự điền": "Choose the shared Ward in Continuous scan to auto-fill"});
 Object.assign(EN, {"Xem DATA: Tỉnh → Deli station → Ward": "View DATA: Province → Delivery station → Ward", "Sao chép tất cả SPX Tracking Number": "Copy all SPX Tracking Numbers", "Nhập mật khẩu": "Enter password", "Hủy": "Cancel", "Xóa hết": "Clear", "DATA hiện tại": "Current DATA", "Xem trước cập nhật": "Update preview", "Cách cập nhật": "Update mode", "Gộp vào DATA hiện có": "Merge into current DATA", "Thay thế toàn bộ": "Replace all", "Áp dụng cho": "Apply to", "Chỉ máy này (cá nhân)": "This device only (personal)", "Toàn hệ thống (mọi người)": "System-wide (everyone)", "Tìm tỉnh, Deli station, Ward, Sort code…": "Search province, station, ward, sort code…", "Đóng": "Close"});
+Object.assign(EN, {"Quét từ ảnh": "Scan from photo", "Quét lại mã SPX?": "Scan this SPX code again?", "Giữ mã cũ": "Keep old code", "Quét lại": "Scan again", "Mã đã khóa. Bấm ✕ để xóa rồi nhập hoặc quét lại": "Code is locked. Tap ✕ to delete, then type or scan again"});
 const EN_RE = [
   [/^Đã sao chép (\d+) mã SPX$/, (m, a) => 'Copied ' + a + ' SPX codes'],
   [/^(.+) · (\d+) dòng$/, (m, a, b) => a + ' · ' + b + ' rows'],
@@ -876,18 +898,26 @@ new MutationObserver(ms => { for(const m of ms){ if(m.type === 'characterData') 
   .observe(document.body, { childList:true, subtree:true, characterData:true });
 const _cf = window.confirm.bind(window); window.confirm = m => _cf(tr(m));
 const _pr = window.prompt.bind(window); window.prompt = (m, d) => _pr(tr(m), d);
-const isFL = () => document.documentElement.classList.contains('fl');
+const rotDir = () => {                                 // 0: không xoay · +1: xoay 90° thuận (ép ngang / ép dọc khi máy xoay phải) · -1: xoay 90° ngược
+  const c = document.documentElement.classList; if(c.contains('fl')) return 1;
+  return c.contains('fp') ? (document.documentElement.dataset.ang === '270' ? 1 : -1) : 0;
+};
+const isFL = () => rotDir() !== 0;                     // app đang tự xoay (ép ngang hoặc ép dọc)
 function local(e, el){                                 // tọa độ con trỏ trong hệ tọa độ của phần tử (kể cả khi app tự xoay)
-  const r = el.getBoundingClientRect();
-  return isFL() ? { x: e.clientY - r.top, y: r.right - e.clientX, w: r.height, h: r.width } : { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
+  const r = el.getBoundingClientRect(), d = rotDir();
+  if(d === 1) return { x: e.clientY - r.top, y: r.right - e.clientX, w: r.height, h: r.width };
+  if(d === -1) return { x: r.bottom - e.clientY, y: e.clientX - r.left, w: r.height, h: r.width };
+  return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height };
 }
-const vec = (dx, dy) => isFL() ? { dx: dy, dy: -dx } : { dx, dy };
+const vec = (dx, dy) => { const d = rotDir(); return d === 1 ? { dx: dy, dy: -dx } : d === -1 ? { dx: -dy, dy: dx } : { dx, dy }; };
 function appRect(el){
-  const r = el.getBoundingClientRect(); if(!isFL()) return r;
-  return { left: r.top, top: innerWidth - r.right, width: r.height, height: r.width, right: r.bottom, bottom: innerWidth - r.left };
+  const r = el.getBoundingClientRect(), d = rotDir(); if(!d) return r;
+  if(d === 1) return { left: r.top, top: innerWidth - r.right, width: r.height, height: r.width, right: r.bottom, bottom: innerWidth - r.left };
+  return { left: innerHeight - r.bottom, top: r.left, width: r.height, height: r.width, right: innerHeight - r.top, bottom: r.right };
 }
+const appPt = e => { const d = rotDir(); return d === 1 ? { x: e.clientY, y: innerWidth - e.clientX } : d === -1 ? { x: innerHeight - e.clientY, y: e.clientX } : { x: e.clientX, y: e.clientY }; };
 function applyLang(){ document.documentElement.lang = S.lang; trTree(document.body); tick(); }
-window.SPX = { store, S, saveS, emit, tr, local, vec, vw: () => isFL() ? innerHeight : innerWidth, pt: e => isFL() ? { x: e.clientY, y: innerWidth - e.clientX } : { x: e.clientX, y: e.clientY }, vh: () => isFL() ? innerWidth : innerHeight, forced: () => isFL(), toast: (...a) => toast(...a), beep: (...a) => beep(...a), tone: (f, t, d, type, pk) => { if(S.sound === 4 || S.vol <= 0) return; try{ unlockAudio(); tone(f, t, d, type, pk); }catch(e){} }, extend(d, r){ Object.assign(EN, d); (r || []).forEach(x => EN_RE.push(x)); } };
+window.SPX = { store, S, saveS, emit, tr, local, vec, vw: () => isFL() ? innerHeight : innerWidth, pt: appPt, vh: () => isFL() ? innerWidth : innerHeight, forced: () => isFL(), toast: (...a) => toast(...a), beep: (...a) => beep(...a), tone: (f, t, d, type, pk) => { if(S.sound === 4 || S.vol <= 0) return; try{ unlockAudio(); tone(f, t, d, type, pk); }catch(e){} }, extend(d, r){ Object.assign(EN, d); (r || []).forEach(x => EN_RE.push(x)); } };
 
 /* ---------- Âm thanh ---------- */
 let actx;
@@ -1110,8 +1140,10 @@ function refreshStatus(){
     const dup = isDup(r), m = el.querySelector('.msg');
     el.classList.toggle('dup', dup); el.classList.toggle('ok', !!r.track && !dup);
     m.className = 'msg ' + (dup ? 'e' : (r.track ? 'o' : 'm'));
-    m.textContent = dup ? '⚠ Mã bị trùng' : (r.track ? '✓ Hợp lệ' : 'Nhập hoặc quét mã SPX trước để điền các ô bên dưới');
+    const tkLocked = !!(r.track && r.lk);
+    m.textContent = dup ? '⚠ Mã bị trùng' : (r.track ? (tkLocked ? '✓ Hợp lệ · đã khóa, bấm ✕ để xóa nếu nhập sai' : '✓ Hợp lệ') : 'Nhập hoặc quét mã SPX trước để điền các ô bên dưới');
     setLock(el, r); el.querySelector('.iwt').classList.toggle('has', !!r.track);
+    const tkEl = el.querySelector('.tk'); tkEl.readOnly = tkLocked; el.querySelector('.iwt').classList.toggle('tklock', tkLocked);
   });
   $('#cnt').textContent = rows.filter(r => r.track).length;
 }
@@ -1121,6 +1153,7 @@ function syncRow(r){                       // cập nhật các ô của 1 hàng
   el.querySelector('.tk').value = r.track; el.querySelector('.wd').value = r.ward;
   el.querySelector('.hb').value = r.hub;   el.querySelector('.sc').value = r.sort;
   el.querySelector('.iw').classList.toggle('has', !!r.ward);
+  const lk = !!(r.track && r.lk); el.querySelector('.tk').readOnly = lk; el.querySelector('.iwt').classList.toggle('tklock', lk);
 }
 
 /* ---------- Điều hướng carousel ---------- */
@@ -1192,12 +1225,13 @@ function renderRow(r){
         <div class="iw"><input class="wd" type="text" autocomplete="off" placeholder="Gõ tên phường/xã (không cần dấu)"><button class="x" type="button" aria-label="Xóa Ward">${ICO_X}</button></div></div>
       <div class="two"><div><label class="l">${IC_BLD}Hub Name <span style="text-transform:none;font-weight:600">· chạm để chọn</span></label><div class="hubw"><input class="hb" readonly placeholder="Chạm để chọn Hub → Ward" aria-label="Chọn Hub Name"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div><div><label class="l">${IC_TAG}Sort Code New</label><input class="sc" readonly tabindex="-1"></div></div>
     </div>`;
+  if(r.track && r.lk === undefined) r.lk = true;                   // hàng đã lưu từ trước: coi như đã chốt
   let committed = '';
   const tk = el.querySelector('.tk'), wd = el.querySelector('.wd'), hb = el.querySelector('.hb'), sc = el.querySelector('.sc'), iw = el.querySelector('.iw');
   tk.value = r.track; wd.value = r.ward; hb.value = r.hub; sc.value = r.sort; iw.classList.toggle('has', !!r.ward);
   el.querySelector('.iwt').classList.toggle('has', !!r.track);
   el.querySelector('.tx').onclick = () => {          // xóa mã nhập sai
-    tk.value = r.track = ''; committed = ''; save(); refreshStatus(); tk.focus({preventScroll:true});
+    tk.value = r.track = ''; r.lk = false; committed = ''; save(); refreshStatus(); tk.focus({preventScroll:true});
   };
 
   /* Quét liên tục: bắn/nhập xong mã SPX -> tự điền Ward chung (Hub, Sort code) rồi nhảy sang ô SPX kế tiếp */
@@ -1221,9 +1255,13 @@ function renderRow(r){
     if(!r.track) return false;
     if(isDup(r)){ if(committed !== r.track){ committed = r.track; beep(false); toast('Mã SPX bị trùng: ' + r.track, 'err'); } return false; }
     if(committed !== r.track){ committed = r.track; beep(true); }
+    r.lk = true; save(); refreshStatus();                              // đã chốt: ô SPX bị khóa, chỉ xóa bằng ✕ rồi nhập/quét lại
     return contFill();
   };
-  tk.addEventListener('input', () => { committed = ''; r.track = cleanTrack(tk.value); save(); refreshStatus(); });
+  tk.addEventListener('input', () => { committed = ''; r.track = cleanTrack(tk.value); r.lk = false; save(); refreshStatus(); });
+  let lkT = 0;
+  const lkHint = () => { if(r.track && r.lk && Date.now() - lkT > 2500){ lkT = Date.now(); toast('Mã đã khóa. Bấm ✕ để xóa rồi nhập hoặc quét lại', 'info'); } };
+  tk.addEventListener('pointerdown', lkHint); tk.addEventListener('keydown', e => { if(r.track && r.lk && e.key.length === 1) lkHint(); });
   tk.addEventListener('change', commitTrack);
   tk.addEventListener('paste', () => setTimeout(() => { if(contOn && batch.hub) commitTrack(); }, 0));
   tk.addEventListener('keydown', e => {
@@ -1404,13 +1442,39 @@ $('#contHub').onclick = () => openHubSheet({ ward: batch.ward, hub: batch.hub, p
 /* ---------- Scanner (camera) ---------- */
 let scanner = null, scTarget = 0, scBusy = false, scDone = false, scCont = false, scCount = 0;
 function scInfo(){
-  $('#scInfo').innerHTML = scCont
+  $('#scInfo').innerHTML = (scCont
     ? `Liên tục · Ward: <b>${batch.ward}</b> · Đã quét: <b>${scCount}</b>`
-    : 'Quét xong sẽ tự quay về màn hình nhập';
+    : 'Quét xong sẽ tự quay về màn hình nhập') + (scEngine.label ? `<br><span style="opacity:.7;font-weight:600">${scEngine.label}</span>` : '');
 }
-const SCAN_FMT = () => { const F = Html5QrcodeSupportedFormats;
-  return [F.QR_CODE, F.CODE_128, F.CODE_39, F.CODE_93, F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.ITF, F.DATA_MATRIX]; };
-const qrboxFn = (w, h) => ({ width: Math.floor(w * .88), height: Math.max(80, Math.floor(Math.min(h * .62, w * .6))) });  // khung chữ nhật: hợp cả QR lẫn Barcode
+/* ---------- Quét mã: mọi loại mã phổ biến, nhanh và chính xác ---------- */
+// Tên định dạng của BarcodeDetector (quét gốc của máy, rất nhanh) -> html5-qrcode
+const NAT_MAP = { qr_code:'QR_CODE', code_128:'CODE_128', code_39:'CODE_39', code_93:'CODE_93', codabar:'CODABAR', ean_13:'EAN_13', ean_8:'EAN_8', upc_a:'UPC_A', upc_e:'UPC_E', itf:'ITF', data_matrix:'DATA_MATRIX', aztec:'AZTEC', pdf417:'PDF_417' };
+const ZX_ONLY = ['RSS_14', 'RSS_EXPANDED'];            // chỉ thư viện ZXing đọc được
+const ONE_D = ['CODE_128', 'CODE_39', 'CODE_93', 'CODABAR', 'EAN_13', 'EAN_8', 'UPC_A', 'UPC_E', 'ITF', 'RSS_14', 'RSS_EXPANDED'];   // mã vạch 1D dễ đọc nhầm hơn mã 2D
+const FMT_LABEL = { QR_CODE:'QR', CODE_128:'Code 128', CODE_39:'Code 39', CODE_93:'Code 93', CODABAR:'Codabar', EAN_13:'EAN-13', EAN_8:'EAN-8', UPC_A:'UPC-A', UPC_E:'UPC-E', ITF:'ITF', DATA_MATRIX:'DataMatrix', AZTEC:'Aztec', PDF_417:'PDF417', RSS_14:'DataBar', RSS_EXPANDED:'DataBar+' };
+let scEngine = { native:false, fmts:[], nat:[], label:'' };
+function zxEngine(){
+  const F = Html5QrcodeSupportedFormats, all = [...Object.values(NAT_MAP), ...ZX_ONLY].map(k => F[k]).filter(v => v !== undefined);
+  return { native:false, fmts:all, nat:[], label:`Quét bằng ZXing · ${all.length} loại mã` };
+}
+async function pickEngine(){                          // ưu tiên quét gốc của máy; chỉ bật những loại mã máy thật sự hỗ trợ (tránh lỗi khởi tạo)
+  let sup = null;
+  try{ if('BarcodeDetector' in window) sup = await BarcodeDetector.getSupportedFormats(); }catch(e){}
+  if(sup && sup.includes('qr_code') && sup.includes('code_128')){
+    const F = Html5QrcodeSupportedFormats, nat = Object.keys(NAT_MAP).filter(n => sup.includes(n));
+    return { native:true, fmts: nat.map(n => F[NAT_MAP[n]]), nat, label:`Quét nhanh (gốc của máy) · ${nat.length} loại mã` };
+  }
+  return zxEngine();
+}
+const qrboxFn = (w, h) => ({ width: Math.floor(w * .92), height: Math.max(90, Math.floor(Math.min(h * .72, w * .66))) });  // khung rộng: hợp cả QR lẫn mã vạch dài
+const SPX_STRONG = /^SPX[A-Z0-9]{8,}$/;
+let vote = { code:'', t:0 };
+function accepted(code, fmt){                         // chính xác: mã đúng cấu trúc SPX hoặc mã 2D (có sửa lỗi) nhận ngay; mã vạch 1D lạ phải đọc khớp 2 lần liên tiếp
+  if(SPX_STRONG.test(code) || (fmt && ONE_D.indexOf(fmt) < 0)) return true;
+  const now = Date.now();
+  if(vote.code === code && now - vote.t < 1500){ vote = { code:'', t:0 }; return true; }
+  vote = { code, t: now }; return false;
+}
 async function bestBackCamera(){            // chọn camera sau chính (tránh góc siêu rộng/tele khó lấy nét)
   try{
     const devs = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === 'videoinput' && d.label);
@@ -1426,7 +1490,7 @@ let camTorch = false, zoomSteps = [1], zoomIdx = 0;
 async function setupCamTools(){             // bật lấy nét liên tục, đèn pin, zoom nếu máy hỗ trợ
   const t = vidTrack(), tools = $('#scTools');
   camTorch = false; zoomIdx = 0; $('#tTorch').classList.remove('on'); $('#zTxt').textContent = 'Zoom 1×';
-  if(!t || !t.getCapabilities){ tools.hidden = true; return; }
+  if(!t || !t.getCapabilities){ tools.hidden = false; return; }
   const caps = t.getCapabilities();
   if(caps.focusMode && caps.focusMode.includes('continuous')) await applyCam({ advanced:[{ focusMode:'continuous' }] });
   $('#tTorch').hidden = !caps.torch;
@@ -1434,7 +1498,7 @@ async function setupCamTools(){             // bật lấy nét liên tục, đ�
   zoomSteps = (z && z.max > 1.05) ? [1, 2, 3].filter(v => v <= z.max + .01).map(v => Math.max(v, z.min || 1)) : [1];
   if(z && z.max > 1.05 && zoomSteps.length < 2) zoomSteps = [1, +Math.min(z.max, 2).toFixed(1)];
   $('#tZoom').hidden = zoomSteps.length < 2;
-  tools.hidden = $('#tTorch').hidden && $('#tZoom').hidden;
+  tools.hidden = false;
 }
 $('#tTorch').onclick = async () => {
   camTorch = !camTorch;
@@ -1462,22 +1526,30 @@ function fitVF(){                           // khung tia quét khớp đúng vù
   const b = qrboxFn(v.clientWidth, v.clientHeight); f.style.width = b.width + 'px'; f.style.height = b.height + 'px';
 }
 async function startCamera(){
-  const mk = () => new Html5Qrcode('reader', { verbose:false, formatsToSupport: SCAN_FMT(), experimentalFeatures:{ useBarCodeDetectorIfSupported:true } });
+  scEngine = await pickEngine(); scInfo();
+  const mk = native => new Html5Qrcode('reader', { verbose:false, formatsToSupport: scEngine.fmts, experimentalFeatures:{ useBarCodeDetectorIfSupported: native } });
   const id = await bestBackCamera();
   const vc = Object.assign(id ? { deviceId:{ exact:id } } : { facingMode:{ ideal:'environment' } },
     { width:{ ideal:1920 }, height:{ ideal:1080 }, frameRate:{ ideal:30 } });
   try{
-    scanner = mk();
-    await scanner.start(id || { facingMode:'environment' }, { fps:20, qrbox:qrboxFn, disableFlip:true, videoConstraints:vc }, onScan, () => {});
-  }catch(e){                                   // máy không hỗ trợ cấu hình cao -> thử cấu hình cơ bản
-    try{ if(scanner) scanner.clear(); }catch(_){}
-    scanner = mk();
+    scanner = mk(scEngine.native);
+    await scanner.start(id || { facingMode:'environment' }, { fps: scEngine.native ? 30 : 18, qrbox:qrboxFn, disableFlip:true, videoConstraints:vc }, onScan, () => {});
+  }catch(e){                                   // lỗi: thử lại bằng ZXing thuần + cấu hình camera cơ bản
+    try{ if(scanner) await scanner.clear(); }catch(_){}
+    scEngine = zxEngine(); scInfo();
+    scanner = mk(false);
     await scanner.start({ facingMode:'environment' }, { fps:15, qrbox:qrboxFn, disableFlip:true }, onScan, () => {});
   }
   setTimeout(fitVF, 300); setTimeout(setupCamTools, 350); setTimeout(fitVF, 900);
 }
 async function openScanner(id){
   if(scBusy) return;
+  const r0 = getRow(id);
+  if(!contOn && r0 && r0.track){                  // hàng đã có mã: quét lại sẽ thay thế -> phải xác nhận
+    const n = rows.findIndex(x => x.id === id) + 1;
+    if(!(await askConfirm({ title: 'Quét lại mã SPX?', text: `Hàng ${n} đang có mã ${r0.track}. Quét lại sẽ thay thế mã này bằng mã mới.`, ok: 'Quét lại', no: 'Giữ mã cũ' }))) return;
+    if(scBusy) return;
+  }
   if(contOn && !batch.hub){                      // quét liên tục bắt buộc có Ward hợp lệ
     toast('Hãy chọn Ward cho chế độ Quét liên tục', 'err');
     $('#contWard').scrollIntoView({behavior:'smooth', block:'center'});
@@ -1486,7 +1558,7 @@ async function openScanner(id){
   }
   scBusy = true; scDone = false; scTarget = id; scCont = contOn; scCount = 0;
   onScan.last = ''; onScan.t = 0;
-  scInfo(); $('#scLast').textContent = ''; $('#scTools').hidden = true;
+  scInfo(); $('#scLast').textContent = ''; $('#scTools').hidden = false; vote = { code:'', t:0 };
   $('#scClose').textContent = scCont ? 'Xong quét' : 'Đóng camera';
   $('#scanOv').classList.add('show');
   try{
@@ -1501,20 +1573,25 @@ async function openScanner(id){
 async function closeScanner(){
   const s = scanner; scanner = null;
   try{ if(s){ if(s.isScanning) await s.stop(); s.clear(); } }catch(e){}
-  camTorch = false; $('#scTools').hidden = true;
+  camTorch = false;
   $('#scanOv').classList.remove('show'); scBusy = false;
 }
-async function onScan(text){
+async function onScan(text, decoded, force){
   if(scDone) return;
   const code = cleanTrack(text); if(!code) return;
+  const fmt = decoded && decoded.result && decoded.result.format && decoded.result.format.formatName;
   const now = Date.now();
-  if(onScan.last === code && now - onScan.t < 3000) return;       // bỏ qua đọc lặp cùng 1 mã
+  if(!force){
+    if(onScan.last === code && now - onScan.t < 3000) return;     // bỏ qua đọc lặp cùng 1 mã
+    if(!accepted(code, fmt)) return;                              // mã 1D lạ: chờ đọc khớp lần 2
+  }
   onScan.last = code; onScan.t = now;
+  const fl = fmt && FMT_LABEL[fmt] ? ' · ' + FMT_LABEL[fmt] : '';
 
   let r = getRow(scTarget);
   if(rows.some(o => (!r || o.id !== r.id) && o.track === code)){  // trùng: báo lỗi, giữ camera để quét tiếp
     beep(false); toast('TRÙNG: ' + code, 'err');
-    const l = $('#scLast'); l.style.color = 'var(--err)'; l.textContent = 'Trùng: ' + code; return;
+    const l = $('#scLast'); l.style.color = 'var(--err)'; l.textContent = 'Trùng: ' + code + fl; return;
   }
 
   if(scCont){
@@ -1522,23 +1599,62 @@ async function onScan(text){
       r = rows.find(x => !x.track && !x.ward);
       if(!r){ r = newRow(); insertRow(r); }
     }
-    r.track = code; r.ward = batch.ward; r.hub = batch.hub; r.sort = batch.sort;
+    r.track = code; r.lk = true; r.ward = batch.ward; r.hub = batch.hub; r.sort = batch.sort;
     scTarget = r.id; scCount++;
     syncRow(r); save(); refreshStatus(); beep(true); scInfo();
-    const l = $('#scLast'); l.style.color = 'var(--ok)'; l.textContent = '✓ ' + code; l.classList.remove('pop'); void l.offsetWidth; l.classList.add('pop');
+    const l = $('#scLast'); l.style.color = 'var(--ok)'; l.textContent = '✓ ' + code + fl; l.classList.remove('pop'); void l.offsetWidth; l.classList.add('pop');
     return;                                                       // camera vẫn mở
   }
 
   if(!r){ return closeScanner(); }
   scDone = true;
-  r.track = code; save();
+  r.track = code; r.lk = true; save();
   const el = rowEl(r.id);
   if(el) el.querySelector('.tk').value = code;
   refreshStatus(); beep(true);
   await closeScanner();                                           // tự về màn hình nhập
-  toast('Đã quét: ' + code, 'ok');
+  toast('Đã quét: ' + code + fl, 'ok');
   if(el){ goTo(el); setTimeout(() => el.querySelector('.wd').focus({preventScroll:true}), 350); }
 }
+async function shrinkImage(file, maxSide, boost){            // thu nhỏ / tăng tương phản để thư viện đọc ảnh lớn hoặc mờ
+  const bmp = await createImageBitmap(file), k = Math.min(1, maxSide / Math.max(bmp.width, bmp.height));
+  const cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+  const cx = cv.getContext('2d'); if(boost) cx.filter = 'grayscale(1) contrast(1.7)';
+  cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  return blob ? new File([blob], 'scan.png', { type:'image/png' }) : null;
+}
+async function decodeImage(file){                              // 1) quét gốc của máy  2) ZXing ảnh gốc  3) ZXing ảnh thu nhỏ  4) ZXing ảnh tăng tương phản
+  const eng = await pickEngine();
+  if(eng.native){
+    try{
+      const bmp = await createImageBitmap(file, { imageOrientation:'from-image' }).catch(() => createImageBitmap(file));
+      const found = await new BarcodeDetector({ formats: eng.nat }).detect(bmp);
+      if(found.length){
+        const list = found.map(f => ({ text: f.rawValue, decoded: { result: { format: { formatName: NAT_MAP[f.format] } } } }));
+        return list.find(x => SPX_STRONG.test(cleanTrack(x.text))) || list[0];
+      }
+    }catch(e){}
+  }
+  const zx = zxEngine(), h = new Html5Qrcode('readerFile', { verbose:false, formatsToSupport: zx.fmts, experimentalFeatures:{ useBarCodeDetectorIfSupported:false } });
+  const tryFile = async f => { try{ return await (h.scanFileV2 ? h.scanFileV2(f, false) : h.scanFile(f, false).then(t => ({ decodedText: t, result:{} }))); }catch(e){ return null; } };
+  let r = await tryFile(file);
+  if(!r){ const f2 = await shrinkImage(file, 1280, false).catch(() => null); if(f2) r = await tryFile(f2); }
+  if(!r){ const f3 = await shrinkImage(file, 1800, true).catch(() => null); if(f3) r = await tryFile(f3); }
+  try{ h.clear(); }catch(_){}
+  return r ? { text: r.decodedText, decoded: r } : null;
+}
+$('#tPhoto').onclick = () => $('#photoIn').click();
+$('#photoIn').onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ''; if(!f) return;
+  const btn = $('#tPhoto'); btn.disabled = true; toast('Đang đọc ảnh…', 'info');
+  try{
+    const res = await decodeImage(f);
+    if(!res){ beep(false); toast('Không đọc được mã trong ảnh. Hãy chụp rõ, gần và đủ sáng hơn', 'err'); }
+    else await onScan(res.text, res.decoded, true);
+  }catch(err){ beep(false); toast('Không đọc được ảnh: ' + (err && err.message ? err.message : err), 'err'); }
+  btn.disabled = false;
+};
 $('#scClose').onclick = async () => {
   const wasCont = scCont, n = scCount, lastId = scTarget;
   scDone = true; await closeScanner();
@@ -1827,6 +1943,19 @@ addEventListener('keydown', e => {                         // bàn phím máy t�
 async function unlock(){ if(unlocked) return true; const ok = await askPin('Nhập mật khẩu để tiếp tục'); if(ok) setUnlocked(true); return ok; }
 const toggleLock = async () => { if(unlocked) setUnlocked(false); else await unlock(); };
 $('#lockBtn').onclick = toggleLock; $('#dtLock').onclick = toggleLock;
+
+/* ---- Hộp xác nhận chung ---- */
+let cfRes = null;
+function askConfirm(o){
+  return new Promise(res => {
+    if(cfRes) cfRes(false); cfRes = res;
+    $('#cfT').textContent = o.title; $('#cfX').textContent = o.text || '';
+    $('#cfOk').textContent = o.ok || 'Đồng ý'; $('#cfNo').textContent = o.no || 'Hủy';
+    $('#cfOv').classList.add('show');
+  });
+}
+const cfDone = v => { $('#cfOv').classList.remove('show'); const r = cfRes; cfRes = null; if(r) r(v); };
+$('#cfOk').onclick = () => cfDone(true); $('#cfNo').onclick = () => cfDone(false);
 
 /* ---- Hỏi phạm vi: chỉ máy này (cá nhân) hay toàn hệ thống ---- */
 let scpRes = null;
@@ -2181,9 +2310,15 @@ const stOv = $('#stOv');
 const portraitNow = () => (screen.orientation && screen.orientation.type) ? screen.orientation.type.indexOf('portrait') === 0 : innerHeight >= innerWidth;
 function updateLS(){                                   // cập nhật các lớp bố cục: fl (app tự xoay), ls (bố cục ngang), rh (nhắc xoay dọc)
   const root = document.documentElement, port = portraitNow(), fl = S.orient === 'land' && port, nat = !port && innerHeight < 540;
-  root.classList.toggle('fl', fl); root.classList.toggle('ls', fl || nat); root.classList.toggle('rh', S.orient === 'port' && nat);
+  const touch = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;       // chỉ điện thoại/máy tính bảng, không xoay màn hình máy tính
+  const fp = S.orient === 'port' && !port && touch;                                          // chọn Dọc nhưng máy đang ngang -> app tự xoay lại cho dọc
+  let ang = (screen.orientation && typeof screen.orientation.angle === 'number') ? screen.orientation.angle : (typeof window.orientation === 'number' ? window.orientation : 90);
+  ang = ((ang % 360) + 360) % 360;
+  root.dataset.ang = ang === 270 ? '270' : '90';
+  root.classList.toggle('fl', fl); root.classList.toggle('fp', fp);
+  root.classList.toggle('ls', fl || (nat && S.orient !== 'port')); root.classList.toggle('rh', false);
   if(window.SPXGames && SPXGames.relayout) SPXGames.relayout(); emit();
-  root.style.setProperty('--W', innerWidth + 'px'); root.style.setProperty('--H', innerHeight + 'px'); root.style.setProperty('--vh', (fl ? innerWidth : innerHeight) / 100 + 'px');
+  root.style.setProperty('--W', innerWidth + 'px'); root.style.setProperty('--H', innerHeight + 'px'); root.style.setProperty('--vh', ((fl || fp) ? innerWidth : innerHeight) / 100 + 'px');
 }
 async function applyOrient(gesture){                   // Tự động / Dọc / Ngang
   try{ if(screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); }catch(e){}
