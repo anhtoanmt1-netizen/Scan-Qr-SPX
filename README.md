@@ -112,3 +112,15 @@ Cách hoạt động:
 - Chính xác: mã đúng cấu trúc SPX hoặc mã 2D (có sửa lỗi) nhận ngay; mã vạch 1D lạ phải đọc **khớp 2 lần liên tiếp** (trong 1,5 giây) mới nhận.
 - Nhanh: 30 khung hình/giây khi quét gốc, 18 khi dùng ZXing; camera 1920×1080, lấy nét liên tục; khung quét rộng hơn. Nếu quét gốc khởi động lỗi, app tự lùi về ZXing.
 - Nút **Quét từ ảnh**: đọc mã từ ảnh chụp/ảnh trong máy (thử quét gốc, rồi ZXing với ảnh gốc, ảnh thu nhỏ và ảnh tăng tương phản).
+
+---
+
+## Đồng bộ DATA cho mọi người dùng (nâng cấp)
+
+> **Cần cập nhật `google-apps-script/Code.gs`** (dán đè mã mới, rồi *Deploy → Manage deployments → Edit → Version: New version → Deploy*, URL `/exec` giữ nguyên). Bản app mới vẫn chạy với `Code.gs` cũ nhưng sẽ không có nhật ký/khôi phục và chưa chống ghi đè.
+
+- **Trạng thái đồng bộ**: chấm màu ở nút DATA trên header (xanh: mới nhất · xanh dương nhấp nháy: đang đồng bộ · vàng: chờ gửi/có DATA mới · đỏ: mất kết nối/lỗi) và bảng chi tiết trong *Cập nhật DATA* kèm nút **Đồng bộ ngay**. Chu kỳ tự kiểm tra: `SYNC_EVERY` trong `config.js` (mặc định 60 giây); ngoài ra kiểm tra khi mở lại app, khi có mạng trở lại.
+- **Nhận DATA mới im lặng**: khi máy khác cập nhật, máy này tự áp dụng khi *không* đang nhập/quét (không có hộp thoại mở, không gõ trong 4 giây), chỉ hiện thông báo nhỏ như “DATA hệ thống vừa cập nhật bởi Kho Huế: +3 mới · 2 đổi · −1 xóa”, kèm số hàng đã nhập được cập nhật Hub/Sort. Đang bận thì chờ, rảnh mới áp dụng.
+- **Chống ghi đè**: mỗi lần ghi gửi kèm phiên bản gốc (`baseVer`); máy chủ (có khóa) từ chối nếu đã có người ghi trước. *Xóa* và *Gộp* tự lấy bản mới nhất rồi áp dụng lại (không mất thay đổi của người khác). *Thay thế toàn bộ* / *Đẩy DATA* thì hỏi trước khi ghi đè, nêu rõ người vừa cập nhật.
+- **Mất mạng**: thay đổi ở nhánh Hệ thống được áp dụng tạm trên máy và xếp hàng (lưu trong `localStorage`, còn sau khi tải lại trang), tự gửi khi có mạng, tự gộp với thay đổi của người khác. Thay đổi bị từ chối (sai mật khẩu…) được gỡ và báo rõ.
+- **Nhật ký & khôi phục**: tab `SPX_LOG` ghi mọi thay đổi (ai, lúc nào, nguồn, thêm/đổi/xóa), tab `SPX_HIST` giữ bản nén của 30 phiên bản gần nhất. Trong app: *Cập nhật DATA → Nhật ký & khôi phục → Khôi phục bản này* (cần mật khẩu, có kiểm tra phiên bản). Bản hiện tại không mất vì khôi phục được ghi thành phiên bản mới. Đặt *tên của bạn* để hiện trong nhật ký.

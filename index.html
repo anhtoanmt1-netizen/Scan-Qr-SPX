@@ -45,7 +45,7 @@ header{position:sticky;top:0;z-index:20;background:var(--hg);color:#fff;
 .ttl{flex:1;min-width:0;line-height:1.2}
 .brand{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.3px;display:block;white-space:nowrap}
 .clock{font-variant-numeric:tabular-nums;font-size:10px;font-weight:500;opacity:.92;white-space:nowrap}
-.ib{width:31px;height:31px;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;transition:.2s}
+.ib{position:relative;width:31px;height:31px;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;transition:.2s}
 .ib svg{width:16px;height:16px}
 .ib:active{transform:scale(.9);background:rgba(255,255,255,.3)}
 .ib[hidden]{display:none}
@@ -299,16 +299,6 @@ body.gamemode{padding-bottom:36px}
 .iwt.tklock .x{background:rgba(217,48,37,.14);color:var(--err)}
 .rs.cp{background:rgba(var(--navy-rgb),.1);color:var(--navy)}
 [data-theme="dark"] .rs.cp{background:rgba(255,255,255,.12);color:#fff}
-#cdOv{z-index:75}
-.cdm{text-align:center}
-.cdring{position:relative;width:112px;height:112px;margin:2px auto 10px}
-.cdring svg{width:112px;height:112px;transform:rotate(-90deg)}
-.cdring circle{fill:none;stroke-width:8}
-.cdring .bg{stroke:var(--line)}
-.cdring .fg{stroke:var(--brand);stroke-linecap:round;stroke-dasharray:276.5;stroke-dashoffset:0}
-.cdring b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;color:var(--navy)}
-[data-theme="dark"] .cdring b{color:#fff}
-.cdm h3{justify-content:center}
 #rotHint{position:fixed;inset:0;z-index:300;background:linear-gradient(135deg,var(--navy),#0d2a47);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:700;font-size:15px;text-align:center;padding:20px}
 #rotHint svg{width:54px;height:54px;color:var(--brand);animation:rotp 2.2s ease-in-out infinite}
 @keyframes rotp{0%,100%{transform:rotate(-90deg)}50%{transform:rotate(0)}}
@@ -422,6 +412,25 @@ html.fp body.gamemode #scr{padding-bottom:36px}
 .cfo.sel{border-color:var(--brand);background:rgba(var(--brand-rgb),.07)}
 .cfo input{width:17px;height:17px;min-width:17px;padding:0;border:0;margin-top:1px;accent-color:var(--brand);background:none;flex:none}
 mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px;font-weight:800}
+
+/* ---- Trạng thái đồng bộ · nhật ký ---- */
+.sdot{display:none;width:10px;height:10px;border-radius:50%;background:#9aa3b2;flex:none}
+.sdot.on{display:inline-block}
+.sdot.ok{background:#1fbf6b}.sdot.busy{background:#3b82f6;animation:sdp 1s infinite}.sdot.warn{background:#f5a300}.sdot.bad{background:#e5483b}
+@keyframes sdp{50%{opacity:.3}}
+.ib .sdot{position:absolute;top:1px;right:1px;box-shadow:0 0 0 2px rgba(255,255,255,.95)}
+.syncbox{margin:10px 0;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:var(--input)}
+.srow{display:flex;gap:8px;align-items:center;font-size:13px}
+.srow2{display:flex;gap:8px}
+.modal .srow2 .btn{margin:8px 0 0;flex:1;height:40px;font-size:12.5px}
+.lgi{padding:9px 10px;border-bottom:1px solid var(--line);font-size:12.5px}
+.lgi.cur{background:rgba(26,158,92,.09)}
+.lgt{display:flex;justify-content:space-between;gap:8px}
+.lgt span{color:var(--muted);font-weight:700;text-align:right;word-break:break-word}
+.lgs{color:var(--muted);margin:2px 0 6px;word-break:break-word}
+.rvb{margin-top:7px;font-size:11.5px;font-weight:800;color:var(--brand);padding:6px 11px;border-radius:9px;background:rgba(var(--brand-rgb),.1)}
+.rvb:active{transform:scale(.96)}
+.lgn{display:inline-block;margin-top:6px;font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -432,7 +441,7 @@ mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px
     <div class="ttl"><b class="brand">SPX Express</b><span class="clock" id="clock">--:--:--</span></div>
     <button class="ib" id="btnInstall" hidden title="Cài app" aria-label="Cài app"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg></button>
     <button class="ib" id="btnShareApp" title="Chia sẻ app" aria-label="Chia sẻ app"><svg viewBox="0 0 24 24"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M16 6l-4-4-4 4M12 2v13"/></svg></button>
-    <button class="ib" id="btnUp" title="Cập nhật DATA" aria-label="Cập nhật DATA"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></button>
+    <button class="ib" id="btnUp" title="Cập nhật DATA" aria-label="Cập nhật DATA"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><i class="sdot" id="syncDot"></i></button>
     <button class="ib" id="btnTheme" title="Sáng/Tối" aria-label="Đổi giao diện"><svg viewBox="0 0 24 24" id="themeIco"></svg></button>
     <button class="ib" id="btnSet" title="Cài đặt" aria-label="Cài đặt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
   </div>
@@ -534,6 +543,13 @@ mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px
     <button class="btn b1" id="upTpl" type="button">Tải file mẫu (.xlsx)</button>
     <div class="dmeta">Mẫu có sẵn dòng Mô tả + Ví dụ cho từng cột; app tự bỏ qua các dòng này khi cập nhật. Sau khi chọn file, app sẽ cho xem trước và hỏi khi có dòng trùng một phần.</div>
     <div class="dmeta" id="syncNote" style="font-weight:700"></div>
+    <div class="syncbox" id="syncBox" style="display:none">
+      <div class="srow"><i class="sdot on ok" id="syncDot2"></i><b id="syncTxt"></b></div>
+      <div class="dmeta" id="syncSub" style="margin-top:2px"></div>
+      <div class="srow2"><button class="btn b1" id="btnSyncNow" type="button">Đồng bộ ngay</button><button class="btn b1" id="btnLog" type="button">Nhật ký &amp; khôi phục</button></div>
+      <label class="l" for="whoIn" style="margin-top:8px">Tên của bạn (hiện trong nhật ký thay đổi)</label>
+      <input id="whoIn" maxlength="30" autocomplete="off" placeholder="Ví dụ: Kho Huế - Minh">
+    </div>
     <button class="btn b1" id="btnSeed" type="button" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Đẩy DATA hiện tại lên Google Sheet</button>
     <div class="dmeta" id="dataMeta"></div>
     <div class="dmeta" id="persNote" style="font-weight:700;color:var(--brand)"></div>
@@ -614,16 +630,6 @@ mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px
   </div>
 </div>
 
-<!-- Đếm ngược tải DATA mới -->
-<div class="ov" id="cdOv">
-  <div class="modal cdm">
-    <div class="cdring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" id="cdFg" cx="50" cy="50" r="44"/></svg><b id="cdNum">5</b></div>
-    <h3 id="cdMsg"></h3>
-    <p id="cdSrc"></p>
-    <button class="btn b2" id="cdNow" type="button">Áp dụng ngay</button>
-  </div>
-</div>
-
 <div id="rotHint"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18.500h2"/></svg><span>Xoay điện thoại về chiều dọc</span></div>
 
 <!-- Mật khẩu mở khóa -->
@@ -671,6 +677,16 @@ mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px
     <button class="btn b3" id="scpMe" type="button"></button>
     <button class="btn bd" id="scpSys" type="button"></button>
     <button class="btn b1" id="scpNo" type="button">Hủy</button>
+  </div>
+</div>
+
+<!-- Nhật ký thay đổi DATA hệ thống -->
+<div class="ov" id="lgOv" style="z-index:62">
+  <div class="modal wide dtm">
+    <h3><svg viewBox="0 0 24 24"><path d="M12 8v5l3 2M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg>Nhật ký thay đổi DATA</h3>
+    <div class="dmeta" id="lgSub" style="margin-top:0"></div>
+    <div class="dttree" id="lgList"></div>
+    <button class="btn b1" id="lgClose" type="button">Đóng</button>
   </div>
 </div>
 
@@ -849,6 +865,7 @@ Object.assign(EN, {"Tải file mẫu (.xlsx)": "Download template (.xlsx)", "M�
 Object.assign(EN, {"Hãy chọn Ward chung ở mục Quét liên tục để tự điền": "Choose the shared Ward in Continuous scan to auto-fill"});
 Object.assign(EN, {"Xem DATA: Tỉnh → Deli station → Ward": "View DATA: Province → Delivery station → Ward", "Sao chép tất cả SPX Tracking Number": "Copy all SPX Tracking Numbers", "Nhập mật khẩu": "Enter password", "Hủy": "Cancel", "Xóa hết": "Clear", "DATA hiện tại": "Current DATA", "Xem trước cập nhật": "Update preview", "Cách cập nhật": "Update mode", "Gộp vào DATA hiện có": "Merge into current DATA", "Thay thế toàn bộ": "Replace all", "Áp dụng cho": "Apply to", "Chỉ máy này (cá nhân)": "This device only (personal)", "Toàn hệ thống (mọi người)": "System-wide (everyone)", "Tìm tỉnh, Deli station, Ward, Sort code…": "Search province, station, ward, sort code…", "Đóng": "Close"});
 Object.assign(EN, {"Quét từ ảnh": "Scan from photo", "Quét lại mã SPX?": "Scan this SPX code again?", "Giữ mã cũ": "Keep old code", "Quét lại": "Scan again", "Mã đã khóa. Bấm ✕ để xóa rồi nhập hoặc quét lại": "Code is locked. Tap ✕ to delete, then type or scan again"});
+Object.assign(EN, {"Đồng bộ ngay": "Sync now", "Nhật ký & khôi phục": "History & restore", "Nhật ký thay đổi DATA": "DATA change history", "Khôi phục bản này": "Restore this version", "Tên của bạn (hiện trong nhật ký thay đổi)": "Your name (shown in the change history)"});
 const EN_RE = [
   [/^Đã sao chép (\d+) mã SPX$/, (m, a) => 'Copied ' + a + ' SPX codes'],
   [/^(.+) · (\d+) dòng$/, (m, a, b) => a + ' · ' + b + ' rows'],
@@ -1072,6 +1089,14 @@ function planMerge(an, choice){                            // choice[i]: keep | 
 function applyPlanToList(base, plan){                      // áp dụng kế hoạch gộp lên 1 danh sách (nhánh Hệ thống)
   const rm = new Set(plan.repl.map(x => key4(nk(x.old))));
   return base.filter(r => !rm.has(key4(nk(r)))).concat(plan.adds, plan.repl.map(x => x.nw));
+}
+function diffSummary(oldR, newR){                          // thống kê thay đổi: dòng mới / dòng đổi (cùng Tỉnh+Hub+Ward) / dòng bị xóa
+  const o4 = new Set(), o3 = new Set(), n4 = new Set(), n3 = new Set(); let add = 0, chg = 0, del = 0;
+  oldR.forEach(r => { const k = nk(r); o4.add(key4(k)); o3.add(key3(k)); });
+  newR.forEach(r => { const k = nk(r), k4 = key4(k); n3.add(key3(k)); if(n4.has(k4)) return; n4.add(k4); if(!o4.has(k4)){ if(o3.has(key3(k))) chg++; else add++; } });
+  const so = new Set();
+  oldR.forEach(r => { const k = nk(r), k4 = key4(k); if(so.has(k4)) return; so.add(k4); if(!n4.has(k4) && !n3.has(key3(k))) del++; });
+  return { add, chg, del };
 }
 /*PURE-END*/
 
@@ -1727,12 +1752,6 @@ function downloadTemplate(){
   downloadFile(new File([buf], 'SPX_DATA_mau.xlsx', { type: XLSX_MIME }));
   toast('Đã tải file mẫu', 'ok');
 }
-function applyData(data, src, ver){
-  if(!data.length) throw new Error('Không có dòng hợp lệ (cần cột A Tỉnh, B Ward, C Deli station, D Sort code)');
-  SYS = data; store.set('spx_data', data); store.set('spx_data_meta', { src, time: Date.now(), n: data.length, ver: ver || 0 });
-  buildData(eff()); fillProvinces(); rows.forEach(resolve); resolve(batch); save(); renderAll(); syncCont(); renderMeta();
-  upOv.classList.remove('show'); beep(true); toast(`Đã cập nhật ${data.length} dòng (${src})`, 'ok');
-}
 function parseCSV(t, d = ','){
   const out = []; let row = [], cur = '', q = false; t = t.replace(/^\uFEFF/, '');
   for(let i = 0; i < t.length; i++){
@@ -1775,6 +1794,7 @@ async function fetchSheet(link){
 $('#btnUp').onclick = () => {
   setUnlocked(false); $('#fileIn').value = ''; $('#sheetUrl').value = store.get('spx_sheet_link', '');
   $('#btnSeed').style.display = syncOn() ? '' : 'none'; renderMeta(); $('#syncNote').textContent = syncOn() ? 'Đồng bộ toàn hệ thống: BẬT (Google Sheet) – DATA mới sẽ áp dụng cho mọi người dùng' : 'Đồng bộ toàn hệ thống: CHƯA BẬT (xem config.js) – DATA chỉ áp dụng trên máy này';
+  $('#whoIn').value = getWho(); renderSync();
   upOv.classList.add('show');
 };
 $('#upClose').onclick = () => { upOv.classList.remove('show'); setUnlocked(false); };
@@ -1787,42 +1807,198 @@ async function sheetCall(params, body){
   try{
     // POST dùng text/plain để là "yêu cầu đơn giản" (không bị chặn preflight CORS của Apps Script)
     r = await fetch(url, body ? { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, body: JSON.stringify(body) } : { cache:'no-store' });
-  }catch(e){ throw new Error('Không kết nối được Google Sheet đồng bộ'); }
-  let j; try{ j = await r.json(); }catch(e){ throw new Error('Google Sheet không trả về dữ liệu hợp lệ (kiểm tra đã Deploy Web app với quyền “Bất kỳ ai”)'); }
-  if(!j || !j.ok) throw new Error(j && j.error ? j.error : 'Google Sheet từ chối yêu cầu');
+  }catch(e){ const err = new Error('Không kết nối được Google Sheet đồng bộ'); err.code = 'net'; throw err; }
+  let j; try{ j = await r.json(); }catch(e){ const err = new Error('Google Sheet không trả về dữ liệu hợp lệ (kiểm tra đã Deploy Web app với quyền “Bất kỳ ai”)'); err.code = 'bad'; throw err; }
+  if(!j || !j.ok){ const err = new Error(j && j.error ? j.error : 'Google Sheet từ chối yêu cầu'); err.code = (j && j.code) || 'server'; err.meta = j && j.meta; throw err; }
   return j;
 }
-async function remoteMeta(){ return (await sheetCall({ action:'meta' })).meta; }
-async function remoteRows(){ return (await sheetCall({ action:'data' })).rows || []; }
-async function publishRemote(data, src){ return (await sheetCall({ action:'save' }, { action:'save', pw: PASS, src, rows: data })).ver; }
-let cdT = null, cdBusy = false;
-function showCountdown(data, src, ver, msg){            // đếm ngược 5 giây rồi nạp DATA mới
-  clearInterval(cdT); cdBusy = true; let n = 5; const fg = $('#cdFg');
-  $('#cdMsg').textContent = msg; $('#cdSrc').textContent = `${src} · ${data.length} dòng`; $('#cdNum').textContent = n;
-  fg.style.transition = 'none'; fg.style.strokeDashoffset = '0'; void fg.getBoundingClientRect();
-  fg.style.transition = 'stroke-dashoffset 5s linear'; requestAnimationFrame(() => { fg.style.strokeDashoffset = '276.5'; });
-  $('#cdOv').classList.add('show');
-  const done = () => { clearInterval(cdT); $('#cdOv').classList.remove('show'); cdBusy = false; try{ applyData(data, src, ver); }catch(e){ toast(e.message, 'err'); } };
-  cdT = setInterval(() => { n--; $('#cdNum').textContent = Math.max(0, n); if(n <= 0) done(); }, 1000);
-  $('#cdNow').onclick = done;
+const remoteMeta = async () => (await sheetCall({ action:'meta' })).meta;
+async function remoteData(){ const j = await sheetCall({ action:'data' }); return { rows: j.rows || [], meta: j.meta }; }
+const remoteLog = async () => (await sheetCall({ action:'log' })).log || [];
+const getWho = () => { let w = store.get('spx_who', ''); if(!w){ w = 'Máy-' + Math.random().toString(36).slice(2, 6).toUpperCase(); store.set('spx_who', w); } return w; };
+async function publishRemote(data, src, o = {}){          // o.baseVer: phiên bản mà thay đổi này dựa trên (máy chủ từ chối nếu đã có người khác ghi)
+  return (await sheetCall({ action:'save' }, { action:'save', pw: PASS, src, who: getWho(), rows: data, baseVer: o.baseVer, force: !!o.force, summary: o.summary })).ver;
 }
-async function commit(data, src){                       // DATA mới -> toàn hệ thống (nếu đã bật đồng bộ)
+
+/* ---- Trạng thái đồng bộ ---- */
+const SY = { st: 'ok', last: 0, err: '', outbox: store.get('spx_outbox', []), flushing: false, checking: false, incoming: null, incT: 0, dropped: false };
+const saveOutbox = () => store.set('spx_outbox', SY.outbox);
+let lastInput = 0; document.addEventListener('input', () => { lastInput = Date.now(); }, true);
+function syncView(){
+  if(!syncOn()) return { k: 'off', t: 'Chưa bật đồng bộ', s: '' };
+  const n = SY.outbox.length, t = SY.last ? new Date(SY.last).toLocaleTimeString('vi-VN') : '--';
+  if(SY.st === 'syncing') return { k: 'busy', t: 'Đang đồng bộ…', s: n ? `${n} thay đổi đang được gửi` : '' };
+  if(n) return { k: 'warn', t: `Chờ gửi ${n} thay đổi`, s: navigator.onLine ? 'Sẽ tự gửi lại, hoặc bấm “Đồng bộ ngay”' : 'Đang mất mạng, sẽ tự gửi khi có mạng' };
+  if(SY.incoming) return { k: 'warn', t: 'Có DATA mới từ hệ thống', s: 'Sẽ áp dụng ngay khi bạn nhập/quét xong' };
+  if(SY.st === 'offline') return { k: 'bad', t: 'Mất kết nối', s: 'Đang dùng DATA đã lưu trên máy · sẽ tự thử lại' };
+  if(SY.st === 'err') return { k: 'bad', t: 'Lỗi đồng bộ', s: SY.err };
+  const m = store.get('spx_data_meta', null);
+  return { k: 'ok', t: 'Đã đồng bộ · DATA mới nhất', s: `Kiểm tra lúc ${t}` + (m && m.time ? ` · bản ${fmtTime(m.time)}` : '') };
+}
+function renderSync(){
+  const on = syncOn(), v = syncView(); $('#syncBox').style.display = on ? '' : 'none';
+  ['syncDot', 'syncDot2'].forEach(id => { const d = $('#' + id); if(d) d.className = 'sdot' + (on ? ' on ' + v.k : ''); });
+  if(on){ $('#syncTxt').textContent = v.t; $('#syncSub').textContent = v.s; $('#btnSyncNow').disabled = SY.st === 'syncing'; }
+}
+function setSync(st, err){ SY.st = st; if(err !== undefined) SY.err = err; renderSync(); }
+
+/* ---- Ghi lên hệ thống: kiểm tra phiên bản, tự gộp lại khi có người sửa cùng lúc ---- */
+const applyOp = (base, op) => op.t === 'del' ? base.filter(r => !delMatch(op.rule, nk(r))) : op.t === 'merge' ? applyPlanToList(base, op.plan) : op.rows;
+async function baseWithVer(fallback){                       // DATA hệ thống mới nhất + phiên bản (lấy ngay lúc ghi để không ghi đè người khác)
+  const d = await remoteData(), ver = d.meta ? d.meta.ver : 0;
+  return { rows: d.rows.length ? d.rows : fallback, ver };
+}
+async function sysBase(){ try{ return (await baseWithVer(SYS)).rows; }catch(e){ if(e.code === 'net') return SYS; throw e; } }
+function finalizeSys(list, src, ver){
+  SYS = list; store.set('spx_data', list); store.set('spx_data_meta', { src, time: Date.now(), n: list.length, ver }); SY.last = Date.now(); refreshData();
+}
+const noopErr = () => Object.assign(new Error('Mục này không có trong DATA hệ thống (có thể đã bị xóa hoặc là mục bạn tự thêm ở cá nhân)'), { code: 'noop' });
+async function runOp(op, force){
+  for(let i = 0; i < 4; i++){
+    const b = await baseWithVer(SYS), next = applyOp(b.rows, op);
+    if(op.t === 'del' && next.length === b.rows.length) throw noopErr();
+    if(!next.length) throw Object.assign(new Error('Không thể ghi DATA rỗng'), { code: 'empty' });
+    try{
+      const ver = await publishRemote(next, op.src, { baseVer: b.ver, summary: diffSummary(b.rows, next), force });
+      finalizeSys(next, op.src, ver); return { rows: next, ver };
+    }catch(e){
+      if(e.code !== 'conflict') throw e;
+      if((op.t === 'replace' || op.t === 'seed') && !force) throw e;       // thay thế toàn bộ: không tự gộp, hỏi người dùng
+    }                                                                      // xóa/gộp: lấy lại bản mới nhất rồi áp dụng lại
+  }
+  throw Object.assign(new Error('Nhiều người đang sửa cùng lúc, hãy thử lại sau ít giây'), { code: 'busy' });
+}
+function queueOp(op){                                       // mất mạng: áp dụng tạm trên máy và xếp hàng, tự gửi khi có mạng
+  const next = applyOp(SYS, op);
+  if(op.t === 'del' && next.length === SYS.length) throw noopErr();
+  SYS = next; store.set('spx_data', next); refreshData();
+  SY.outbox.push(Object.assign({}, op, { qid: Date.now() + Math.random().toString(36).slice(2, 6), at: Date.now() })); saveOutbox();
+  setSync('offline'); toast('Đang mất mạng: đã lưu thay đổi, sẽ tự gửi lên Google Sheet khi có mạng', 'info');
+}
+async function sysWrite(op){
+  if(!syncOn()) throw new Error('Chưa bật đồng bộ hệ thống');
+  if(SY.outbox.length){ queueOp(op); return { queued: true }; }          // đã có hàng chờ: xếp tiếp để giữ đúng thứ tự
+  setSync('syncing');
+  try{ const r = await runOp(op); setSync('ok'); return r; }
+  catch(e){
+    if(e.code === 'net'){ queueOp(op); return { queued: true }; }
+    setSync('ok'); throw e;                                              // lỗi nghiệp vụ (sai mật khẩu, mục không còn...) để nơi gọi báo
+  }
+}
+async function writeWithConfirm(op){                        // thay thế toàn bộ / đẩy DATA: nếu có người vừa cập nhật thì hỏi trước khi ghi đè
+  try{ return await sysWrite(op); }
+  catch(e){
+    if(e.code !== 'conflict') throw e;
+    const ok = await askConfirm({ title: 'DATA hệ thống vừa thay đổi', text: `${e.message}. Ghi đè bằng bản của bạn sẽ làm mất thay đổi đó. Vẫn ghi đè?`, ok: 'Ghi đè', no: 'Hủy' });
+    if(!ok) return { cancelled: true };
+    setSync('syncing');
+    try{ const r = await runOp(op, true); setSync('ok'); return r; }catch(e2){ setSync('ok'); throw e2; }
+  }
+}
+async function commit(data, src){                           // thay toàn bộ DATA hệ thống
   if(!data.length) throw new Error('Không có dòng hợp lệ (cần cột A Tỉnh, B Ward, C Deli station, D Sort code)');
-  let ver = Date.now(), msg = 'DATA mới chỉ áp dụng trên máy này';
-  if(syncOn()){ ver = await publishRemote(data, src); msg = 'Đã đồng bộ DATA mới cho toàn hệ thống'; }
-  upOv.classList.remove('show'); showCountdown(data, src, ver, msg);
+  const r = await writeWithConfirm({ t: 'replace', rows: data, src });
+  if(r.cancelled) return false;
+  beep(true); toast(r.queued ? 'Đã lưu, sẽ thay toàn bộ DATA hệ thống khi có mạng' : `Đã thay toàn bộ DATA hệ thống (${data.length} dòng)`, 'ok');
+  return true;
 }
-async function syncCheck(){                             // máy khác đã cập nhật -> tải DATA mới về
-  if(!syncOn() || cdBusy) return;
+
+/* ---- Hàng chờ khi mất mạng ---- */
+async function flushOutbox(){
+  if(SY.flushing || !SY.outbox.length || !syncOn()) return;
+  SY.flushing = true; setSync('syncing'); let sent = 0;
   try{
-    const meta = await remoteMeta(), loc = store.get('spx_data_meta', null);
-    if(!meta || !meta.ver || (loc && loc.ver === meta.ver)) return;
-    const data = await remoteRows(); if(!data.length) return;
-    showCountdown(data, meta.src || 'Hệ thống', meta.ver, 'Có DATA mới từ hệ thống');
-  }catch(e){ /* chưa có mạng hoặc chưa có DATA chung */ }
+    while(SY.outbox.length){
+      const op = SY.outbox[0];
+      try{ await runOp(op, false); sent++; }
+      catch(e){
+        if(e.code === 'net'){ setSync('offline', e.message); return; }
+        if(e.code !== 'noop') toast(`Không gửi được thay đổi đã xếp hàng (${op.src}): ${e.message}`, 'err');
+        SY.dropped = true;                                              // bỏ thay đổi này, DATA trên máy sẽ được đồng bộ lại theo hệ thống
+      }
+      SY.outbox.shift(); saveOutbox();
+    }
+    if(sent) toast(`Đã gửi ${sent} thay đổi chờ lên Google Sheet`, 'ok');
+    setSync('ok');
+  }finally{ SY.flushing = false; renderSync(); }
+  if(SY.dropped){ SY.dropped = false; const d = await remoteData(); applyRemoteNow(d.rows, d.meta); }
 }
-setInterval(syncCheck, 90000);
-document.addEventListener('visibilitychange', () => { if(!document.hidden) syncCheck(); });
+
+/* ---- Nhận DATA mới từ máy khác: áp dụng im lặng khi không đang nhập/quét ---- */
+const isBusy = () => scBusy || !!document.querySelector('.ov.show') || Date.now() - lastInput < 4000;
+function applyRemoteNow(list, meta){
+  const sum = diffSummary(SYS, list), prev = rows.map(r => r.hub + '|' + r.sort);
+  SYS = list; store.set('spx_data', list); store.set('spx_data_meta', { src: (meta && meta.src) || 'Hệ thống', time: (meta && meta.time) || Date.now(), n: list.length, ver: meta ? meta.ver : 0 });
+  SY.last = Date.now(); refreshData();
+  return { sum, aff: rows.filter((r, i) => r.track && prev[i] !== r.hub + '|' + r.sort).length };
+}
+function applyIncoming(){
+  clearTimeout(SY.incT); const inc = SY.incoming; if(!inc) return;
+  if(isBusy()){ SY.incT = setTimeout(applyIncoming, 2000); renderSync(); return; }    // đang nhập/quét: chờ rảnh rồi áp dụng
+  SY.incoming = null;
+  const { sum, aff } = applyRemoteNow(inc.rows, inc.meta), p = [];
+  if(sum.add) p.push(`+${sum.add} mới`); if(sum.chg) p.push(`${sum.chg} đổi`); if(sum.del) p.push(`−${sum.del} xóa`);
+  toast(`DATA hệ thống vừa cập nhật${inc.meta && inc.meta.who ? ' bởi ' + inc.meta.who : ''}: ${p.join(' · ') || 'không đổi nội dung Ward'}` + (aff ? ` · ${aff} hàng đã nhập được cập nhật Hub/Sort` : ''), 'info');
+  renderSync();
+}
+async function syncCheck(manual){
+  if(!syncOn() || SY.checking) return;
+  SY.checking = true; if(manual) setSync('syncing');
+  try{
+    if(SY.outbox.length) await flushOutbox();
+    if(!SY.outbox.length){
+      const meta = await remoteMeta(), loc = store.get('spx_data_meta', null); SY.last = Date.now();
+      if(meta && meta.ver && !(loc && loc.ver === meta.ver) && !(SY.incoming && SY.incoming.meta.ver === meta.ver)){
+        const d = await remoteData(); if(d.rows.length) SY.incoming = { rows: d.rows, meta: d.meta || meta };
+      }
+      setSync('ok');
+      if(SY.incoming) applyIncoming(); else if(manual) toast('Đã là DATA mới nhất', 'ok');
+    }
+  }catch(e){ setSync(e.code === 'net' || !navigator.onLine ? 'offline' : 'err', e.message); if(manual) toast(e.message, 'err'); }
+  SY.checking = false; renderSync();
+}
+function initSync(){
+  renderSync(); if(!syncOn()) return;
+  const every = Math.max(15, Number(window.SPX_CONFIG && window.SPX_CONFIG.SYNC_EVERY) || 60) * 1000;                // chu kỳ kiểm tra DATA mới (giây), cấu hình trong config.js
+  setInterval(() => { if(!document.hidden) syncCheck(false); }, every);
+  setInterval(() => { if(SY.outbox.length && navigator.onLine) syncCheck(false); }, 15000);      // hàng chờ: thử gửi lại thường xuyên hơn
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) syncCheck(false); });
+  addEventListener('online', () => syncCheck(false)); addEventListener('offline', renderSync);
+  syncCheck(false);
+}
+
+/* ---- Nhật ký thay đổi + khôi phục ---- */
+async function openLog(){
+  $('#lgOv').classList.add('show'); $('#lgList').innerHTML = '<div class="hempty">Đang tải nhật ký…</div>'; $('#lgSub').textContent = '';
+  try{
+    const log = await remoteLog(); $('#lgList').dataset.cur = log.length ? log[0].ver : 0;
+    $('#lgSub').textContent = `${log.length} thay đổi gần nhất · giữ tối đa 30 bản để khôi phục`;
+    $('#lgList').innerHTML = log.map((e, i) => {
+      const t = new Date(e.time), ts = `${pad(t.getDate())}/${pad(t.getMonth() + 1)} ${pad(t.getHours())}:${pad(t.getMinutes())}`;
+      return `<div class="lgi${i === 0 ? ' cur' : ''}"><div class="lgt"><b>${ts}</b><span>${esc(e.who || '?')}</span></div><div class="lgs">${esc(e.src)}</div>`
+        + `<div class="chips">${e.add ? `<span class="chip g">+${e.add} mới</span>` : ''}${e.chg ? `<span class="chip w">${e.chg} đổi</span>` : ''}${e.del ? `<span class="chip r">−${e.del} xóa</span>` : ''}<span class="chip">${e.n} dòng</span></div>`
+        + (i === 0 ? '<span class="bdg">Hiện tại</span>' : e.snap ? `<button class="rvb" type="button" data-rv="${e.ver}">Khôi phục bản này</button>` : '<span class="lgn">Không còn bản lưu</span>') + '</div>';
+    }).join('') || '<div class="hempty">Chưa có thay đổi nào</div>';
+  }catch(e){ $('#lgList').innerHTML = `<div class="hempty">${esc(e.message)}</div>`; }
+}
+$('#lgList').onclick = async e => {
+  const b = e.target.closest('[data-rv]'); if(!b) return;
+  if(!(await unlock())) return;
+  if(SY.outbox.length) return toast('Còn thay đổi chờ gửi, hãy bấm “Đồng bộ ngay” trước', 'err');
+  const ver = +b.dataset.rv, cur = +$('#lgList').dataset.cur;
+  const ok = await askConfirm({ title: 'Khôi phục phiên bản này?', text: `DATA hệ thống sẽ trở về bản lúc ${fmtTime(ver)}. Mọi người dùng sẽ nhận bản này. Bản hiện tại vẫn nằm trong nhật ký nên có thể khôi phục lại.`, ok: 'Khôi phục', no: 'Hủy' });
+  if(!ok) return;
+  try{
+    await sheetCall({ action:'restore' }, { action:'restore', pw: PASS, who: getWho(), ver, baseVer: cur });
+    const d = await remoteData(); applyRemoteNow(d.rows, d.meta); beep(true); toast('Đã khôi phục DATA hệ thống', 'ok'); await openLog();
+  }catch(err){
+    beep(false); toast(err.code === 'conflict' ? 'DATA vừa có thay đổi mới, hãy xem lại nhật ký rồi thử lại' : err.message, 'err'); if(err.code === 'conflict') openLog();
+  }
+};
+$('#lgClose').onclick = () => $('#lgOv').classList.remove('show');
+$('#btnLog').onclick = openLog;
+$('#btnSyncNow').onclick = () => syncCheck(true);
+$('#whoIn').onchange = () => { const v = $('#whoIn').value.trim().slice(0, 30); store.set('spx_who', v); $('#whoIn').value = getWho(); toast('Đã lưu tên: ' + getWho(), 'ok'); };
 
 $('#upReset').onclick = async () => {
   if(!(await unlock())) return;
@@ -1867,7 +2043,7 @@ $('#btnSeed').onclick = async () => {
   const sc = await askScope({ title: 'Đẩy DATA lên Google Sheet', text: `Ghi DATA hệ thống hiện tại (${SYS.length} dòng) lên Google Sheet, mọi người dùng sẽ nhận bản này.` + ex, sys: 'Đẩy lên Google Sheet', noMe: true });
   if(sc !== 'sys') return;
   const b = $('#btnSeed'), old = b.innerHTML; b.disabled = true;
-  try{ await commitSystem(SYS, 'Đẩy DATA lên Google Sheet'); beep(true); toast(`Đã ghi ${SYS.length} dòng lên Google Sheet`, 'ok'); }
+  try{ const r = await writeWithConfirm({ t: 'seed', rows: SYS.slice(), src: 'Đẩy DATA lên Google Sheet' }); if(!r.cancelled){ beep(true); toast(r.queued ? 'Đã lưu, sẽ đẩy lên Google Sheet khi có mạng' : `Đã ghi ${SYS.length} dòng lên Google Sheet`, 'ok'); } }
   catch(e){ beep(false); toast(e.message, 'err'); }
   b.disabled = false; b.innerHTML = old;
 };
@@ -1884,19 +2060,10 @@ function persSummary(){
   if(PERS.base) a.push('DATA cá nhân (thay thế toàn bộ)'); if(n) a.push(`+${n} dòng thêm`); if(m) a.push(`${m} mục đã xóa`);
   return a.join(' · ');
 }
-async function sysBase(){                                  // DATA hệ thống mới nhất (lấy từ máy chủ để không ghi đè thay đổi của người khác)
-  if(syncOn()){ try{ const r = await remoteRows(); if(r.length) return r; }catch(e){} }
-  return SYS;
-}
-async function commitSystem(list, src){                    // ghi DATA hệ thống, mọi người dùng sẽ nhận (không đóng hộp thoại)
-  const ver = await publishRemote(list, src);
-  SYS = list; store.set('spx_data', list); store.set('spx_data_meta', { src, time: Date.now(), n: list.length, ver });
-  refreshData();
-}
 function refreshData(){                                    // dựng lại DATA hiệu lực sau khi thêm/xóa, không làm mất vị trí đang nhập
   buildData(eff()); fillProvinces();
   rows.forEach(r => { resolve(r); syncRow(r); }); resolve(batch);
-  save(); syncCont(); refreshStatus(); renderMeta();
+  save(); syncCont(); refreshStatus(); renderMeta(); renderSync();
   if(dtOv.classList.contains('show')) dtRender();
 }
 
@@ -2053,12 +2220,7 @@ function persDelete(rule){
   if((PERS.base || SYS).some(r => delMatch(rule, nk(r))) && !PERS.del.some(d => sameRule(d, rule))) PERS.del.push(rule);
   savePers(); refreshData();
 }
-async function sysDelete(rule){
-  const base = await sysBase(), list = base.filter(r => !delMatch(rule, nk(r)));
-  if(list.length === base.length) throw new Error('Mục này không có trong DATA hệ thống (có thể là mục bạn tự thêm ở cá nhân)');
-  if(!list.length) throw new Error('Không thể xóa toàn bộ DATA hệ thống');
-  await commitSystem(list, 'Xóa ' + rule.label);
-}
+async function sysDelete(rule){ return sysWrite({ t: 'del', rule, src: 'Xóa ' + rule.label }); }
 async function dtDelete(ds){
   if(!(await unlock())) return;
   const rule = { t: ds.t, pk: ds.pk, hk: ds.hk || '', wk: ds.wk || '', sk: ds.sk || '' };
@@ -2070,8 +2232,8 @@ async function dtDelete(ds){
   const sc = await askScope({ title: 'Xóa dữ liệu', text: `Bạn sắp xóa ${what}. Hãy chọn phạm vi áp dụng:`, me: 'Xóa chỉ trên máy này (cá nhân)', sys: 'Xóa trên hệ thống (mọi người)' });
   if(!sc) return;
   try{
-    if(sc === 'me') persDelete(rule); else await sysDelete(rule);
-    beep(true); toast('Đã xóa: ' + rule.label, 'ok');
+    let q = false; if(sc === 'me') persDelete(rule); else{ toast('Đang gửi lên hệ thống…', 'info'); q = !!(await sysDelete(rule)).queued; }
+    beep(true); toast(q ? 'Đã xóa trên máy, sẽ gửi lên hệ thống khi có mạng: ' + rule.label : 'Đã xóa: ' + rule.label, 'ok');
   }catch(e){ beep(false); toast(e.message, 'err'); }
 }
 
@@ -2154,14 +2316,15 @@ $('#mgOk').onclick = async () => {
   const btn = $('#mgOk'), old = btn.textContent, sys = MG.scope === 'sys' && syncOn(); btn.disabled = true; btn.textContent = 'Đang áp dụng…';
   try{
     if(MG.mode === 'replace'){
-      if(sys){ mgOv.classList.remove('show'); await commit(MG.rows, MG.src); return; }
+      if(sys){ if(await commit(MG.rows, MG.src)) mgOv.classList.remove('show'); else{ btn.textContent = old; mgSync(); } return; }   // hủy ghi đè: giữ hộp xem trước để chọn lại
       PERS = { base: MG.rows.slice(), add: [], del: [] }; savePers(); refreshData();
       toast(`Đã thay toàn bộ DATA trên máy này (${MG.rows.length} dòng)`, 'ok');
     }else{
       const plan = planMerge(MG.an, MG.choice), msg = `Đã thêm ${plan.adds.length} · cập nhật ${plan.repl.length} dòng`;
-      if(sys) await commitSystem(applyPlanToList(MG.base, plan), 'Gộp ' + MG.src);
+      let q = false;
+      if(sys) q = !!(await sysWrite({ t: 'merge', plan, src: 'Gộp ' + MG.src })).queued;
       else{ persMerge(plan); savePers(); refreshData(); }
-      toast(msg + (sys ? ' (toàn hệ thống)' : ' (máy này)'), 'ok');
+      toast(msg + (sys ? (q ? ' (chờ gửi khi có mạng)' : ' (toàn hệ thống)') : ' (máy này)'), 'ok');
     }
     mgOv.classList.remove('show'); beep(true);
   }catch(e){ beep(false); toast(e.message || 'Lỗi cập nhật', 'err'); }
@@ -2394,7 +2557,7 @@ $('#lockGm').onchange = e => {
 };
 
 /* ---------- Khởi động ---------- */
-loadData().then(() => { rows.forEach(resolve); resolve(batch); renderAll(); syncCont(); renderHistory(); applyFab(); updateLS(); applyOrient(false); applyLang(); applyMode(); syncSet(); syncCheck(); });
+loadData().then(() => { rows.forEach(resolve); resolve(batch); renderAll(); syncCont(); renderHistory(); applyFab(); updateLS(); applyOrient(false); applyLang(); applyMode(); syncSet(); initSync(); });
 if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 })();
 </script>

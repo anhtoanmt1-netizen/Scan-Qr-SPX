@@ -13,8 +13,12 @@
    5) Dán URL đó vào SHEET_URL bên dưới.
    6) Mở app → Cập nhật DATA → mở khóa → "Đẩy DATA hiện tại lên Google Sheet".
 
+   SYNC_EVERY: tần suất tự kiểm tra DATA mới (giây). Máy cũng kiểm tra ngay khi mở lại app, khi có mạng
+   trở lại và khi bấm "Đồng bộ ngay" trong Cập nhật DATA.
+
    Để trống SHEET_URL = DATA chỉ áp dụng trên máy đã cập nhật (nhánh Hệ thống bị ẩn).
    ============================================================ */
 window.SPX_CONFIG = {
-  SHEET_URL: ''
+  SHEET_URL: '',
+  SYNC_EVERY: 60      // giây: chu kỳ app tự hỏi Google Sheet xem có DATA mới không (tối thiểu 15)
 };
