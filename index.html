@@ -553,6 +553,7 @@ mark{background:rgba(255,196,0,.4);color:inherit;border-radius:4px;padding:0 3px
     <button class="btn b1" id="btnSeed" type="button" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Đẩy DATA hiện tại lên Google Sheet</button>
     <div class="dmeta" id="dataMeta"></div>
     <div class="dmeta" id="persNote" style="font-weight:700;color:var(--brand)"></div>
+    <button class="btn b2" id="btnPromote" type="button" style="display:none"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Đưa thay đổi cá nhân lên hệ thống</button>
     <div class="dmeta">Cột: A Tỉnh · B Ward · C Deli station · D Sort code. Sheet cần chia sẻ “Bất kỳ ai có đường liên kết” (Người xem).</div>
     <button class="btn b1" id="upReset">Khôi phục DATA gốc</button>
     <button class="btn b1" id="upClose">Đóng</button>
@@ -866,6 +867,7 @@ Object.assign(EN, {"Hãy chọn Ward chung ở mục Quét liên tục để t�
 Object.assign(EN, {"Xem DATA: Tỉnh → Deli station → Ward": "View DATA: Province → Delivery station → Ward", "Sao chép tất cả SPX Tracking Number": "Copy all SPX Tracking Numbers", "Nhập mật khẩu": "Enter password", "Hủy": "Cancel", "Xóa hết": "Clear", "DATA hiện tại": "Current DATA", "Xem trước cập nhật": "Update preview", "Cách cập nhật": "Update mode", "Gộp vào DATA hiện có": "Merge into current DATA", "Thay thế toàn bộ": "Replace all", "Áp dụng cho": "Apply to", "Chỉ máy này (cá nhân)": "This device only (personal)", "Toàn hệ thống (mọi người)": "System-wide (everyone)", "Tìm tỉnh, Deli station, Ward, Sort code…": "Search province, station, ward, sort code…", "Đóng": "Close"});
 Object.assign(EN, {"Quét từ ảnh": "Scan from photo", "Quét lại mã SPX?": "Scan this SPX code again?", "Giữ mã cũ": "Keep old code", "Quét lại": "Scan again", "Mã đã khóa. Bấm ✕ để xóa rồi nhập hoặc quét lại": "Code is locked. Tap ✕ to delete, then type or scan again"});
 Object.assign(EN, {"Đồng bộ ngay": "Sync now", "Nhật ký & khôi phục": "History & restore", "Nhật ký thay đổi DATA": "DATA change history", "Khôi phục bản này": "Restore this version", "Tên của bạn (hiện trong nhật ký thay đổi)": "Your name (shown in the change history)"});
+Object.assign(EN, {"Đưa thay đổi cá nhân lên hệ thống": "Send personal changes to the system"});
 const EN_RE = [
   [/^Đã sao chép (\d+) mã SPX$/, (m, a) => 'Copied ' + a + ' SPX codes'],
   [/^(.+) · (\d+) dòng$/, (m, a, b) => a + ' · ' + b + ' rows'],
@@ -1696,6 +1698,7 @@ function renderMeta(){
   const m = store.get('spx_data_meta', null);
   $('#dataMeta').textContent = m ? `Đang dùng: ${m.src} · ${m.n} dòng · cập nhật ${fmtTime(m.time)}` : 'Đang dùng DATA gốc đi kèm app';
   const ps = persSummary(); $('#persNote').textContent = ps ? 'Thay đổi cá nhân (chỉ máy này): ' + ps : '';
+  $('#btnPromote').style.display = (ps && syncOn()) ? '' : 'none';
 }
 /* ---------- Đọc & làm sạch DATA ---------- */
 const cell = c => String(c ?? '').normalize('NFC').replace(/[\u200b-\u200d\u2060\ufeff]/g, '').replace(/\s+/g, ' ').trim();   // NFC: sửa chữ Việt bị tách dấu
@@ -1793,7 +1796,7 @@ async function fetchSheet(link){
 }
 $('#btnUp').onclick = () => {
   setUnlocked(false); $('#fileIn').value = ''; $('#sheetUrl').value = store.get('spx_sheet_link', '');
-  $('#btnSeed').style.display = syncOn() ? '' : 'none'; renderMeta(); $('#syncNote').textContent = syncOn() ? 'Đồng bộ toàn hệ thống: BẬT (Google Sheet) – DATA mới sẽ áp dụng cho mọi người dùng' : 'Đồng bộ toàn hệ thống: CHƯA BẬT (xem config.js) – DATA chỉ áp dụng trên máy này';
+  $('#btnSeed').style.display = syncOn() ? '' : 'none'; renderMeta(); $('#syncNote').textContent = syncOn() ? 'Đồng bộ toàn hệ thống: BẬT (Google Sheet) – DATA mới sẽ áp dụng cho mọi người dùng' : 'Đồng bộ toàn hệ thống: CHƯA BẬT – ' + syncWhy() + '. DATA hiện chỉ áp dụng trên máy này.';
   $('#whoIn').value = getWho(); renderSync();
   upOv.classList.add('show');
 };
@@ -1801,6 +1804,9 @@ $('#upClose').onclick = () => { upOv.classList.remove('show'); setUnlocked(false
 /* ---------- Đồng bộ DATA toàn hệ thống: Google Sheet qua Google Apps Script (cấu hình SHEET_URL trong config.js) ---------- */
 const SYNC = String((window.SPX_CONFIG && window.SPX_CONFIG.SHEET_URL) || '').trim();
 const syncOn = () => /^https:\/\/\S+\/exec(\?.*)?$/.test(SYNC);
+const syncWhy = () => !SYNC ? 'SHEET_URL trong config.js đang để trống (chưa dán URL ứng dụng web của Google Apps Script)'
+  : /docs\.google\.com\/spreadsheets/.test(SYNC) ? 'SHEET_URL đang là link Google Sheet, cần dán URL ứng dụng web của Apps Script (https://script.google.com/macros/s/…/exec)'
+  : 'SHEET_URL chưa đúng định dạng, phải bắt đầu bằng https:// và kết thúc bằng /exec';
 async function sheetCall(params, body){
   const url = SYNC + (SYNC.includes('?') ? '&' : '?') + new URLSearchParams({ ...params, t: Date.now() });
   let r;
@@ -1843,7 +1849,9 @@ function renderSync(){
 function setSync(st, err){ SY.st = st; if(err !== undefined) SY.err = err; renderSync(); }
 
 /* ---- Ghi lên hệ thống: kiểm tra phiên bản, tự gộp lại khi có người sửa cùng lúc ---- */
-const applyOp = (base, op) => op.t === 'del' ? base.filter(r => !delMatch(op.rule, nk(r))) : op.t === 'merge' ? applyPlanToList(base, op.plan) : op.rows;
+const isOverwrite = op => op.t === 'replace' || op.t === 'seed' || (op.t === 'promote' && !!op.base);   // ghi đè toàn bộ: không tự gộp, phải hỏi
+const applyOp = (base, op) => op.t === 'del' ? base.filter(r => !delMatch(op.rule, nk(r))) : op.t === 'merge' ? applyPlanToList(base, op.plan)
+  : op.t === 'promote' ? effectiveRows(base, { base: op.base || null, add: op.add, del: op.del }) : op.rows;
 async function baseWithVer(fallback){                       // DATA hệ thống mới nhất + phiên bản (lấy ngay lúc ghi để không ghi đè người khác)
   const d = await remoteData(), ver = d.meta ? d.meta.ver : 0;
   return { rows: d.rows.length ? d.rows : fallback, ver };
@@ -1852,18 +1860,20 @@ async function sysBase(){ try{ return (await baseWithVer(SYS)).rows; }catch(e){ 
 function finalizeSys(list, src, ver){
   SYS = list; store.set('spx_data', list); store.set('spx_data_meta', { src, time: Date.now(), n: list.length, ver }); SY.last = Date.now(); refreshData();
 }
-const noopErr = () => Object.assign(new Error('Mục này không có trong DATA hệ thống (có thể đã bị xóa hoặc là mục bạn tự thêm ở cá nhân)'), { code: 'noop' });
+const noopErr = msg => Object.assign(new Error(msg || 'Mục này không có trong DATA hệ thống (có thể đã bị xóa hoặc là mục bạn tự thêm ở cá nhân)'), { code: 'noop' });
 async function runOp(op, force){
   for(let i = 0; i < 4; i++){
     const b = await baseWithVer(SYS), next = applyOp(b.rows, op);
     if(op.t === 'del' && next.length === b.rows.length) throw noopErr();
     if(!next.length) throw Object.assign(new Error('Không thể ghi DATA rỗng'), { code: 'empty' });
+    const sm = diffSummary(b.rows, next);
+    if(op.t === 'promote' && !sm.add && !sm.chg && !sm.del) throw noopErr('Các thay đổi này đã có sẵn trên hệ thống');
     try{
-      const ver = await publishRemote(next, op.src, { baseVer: b.ver, summary: diffSummary(b.rows, next), force });
+      const ver = await publishRemote(next, op.src, { baseVer: b.ver, summary: sm, force });
       finalizeSys(next, op.src, ver); return { rows: next, ver };
     }catch(e){
       if(e.code !== 'conflict') throw e;
-      if((op.t === 'replace' || op.t === 'seed') && !force) throw e;       // thay thế toàn bộ: không tự gộp, hỏi người dùng
+      if(isOverwrite(op) && !force) throw e;                              // thay thế toàn bộ: không tự gộp, hỏi người dùng
     }                                                                      // xóa/gộp: lấy lại bản mới nhất rồi áp dụng lại
   }
   throw Object.assign(new Error('Nhiều người đang sửa cùng lúc, hãy thử lại sau ít giây'), { code: 'busy' });
@@ -1997,6 +2007,22 @@ $('#lgList').onclick = async e => {
 };
 $('#lgClose').onclick = () => $('#lgOv').classList.remove('show');
 $('#btnLog').onclick = openLog;
+$('#btnPromote').onclick = async () => {                    // gửi các thay đổi cá nhân (thêm/xóa/thay thế toàn bộ) lên hệ thống để mọi người cùng thấy
+  if(!syncOn() || !persSummary()) return;
+  if(!(await unlock())) return;
+  const op = { t: 'promote', del: PERS.del.map(d => Object.assign({}, d)), add: PERS.add.map(r => r.slice()), base: PERS.base ? PERS.base.slice() : null, src: 'Đưa thay đổi cá nhân lên hệ thống' };
+  const ok = await askConfirm({ title: 'Đưa thay đổi cá nhân lên hệ thống?', text: `Sẽ gửi lên Google Sheet: ${persSummary()}. Mọi người dùng sẽ nhận các thay đổi này.` + (op.base ? ' Lưu ý: bạn đang dùng DATA cá nhân thay thế toàn bộ, nên toàn bộ DATA hệ thống sẽ bị thay bằng bản này.' : ''), ok: 'Gửi lên hệ thống', no: 'Hủy' });
+  if(!ok) return;
+  const b = $('#btnPromote'); b.disabled = true;
+  try{
+    const r = await writeWithConfirm(op);
+    if(!r.cancelled){ PERS = PERS0(); savePers(); refreshData(); beep(true); toast(r.queued ? 'Đã lưu, sẽ gửi thay đổi lên hệ thống khi có mạng' : 'Đã đưa thay đổi cá nhân lên hệ thống', 'ok'); }
+  }catch(e){
+    if(e.code === 'noop'){ PERS = PERS0(); savePers(); refreshData(); toast(e.message, 'ok'); }
+    else{ beep(false); toast(e.message, 'err'); }
+  }
+  b.disabled = false;
+};
 $('#btnSyncNow').onclick = () => syncCheck(true);
 $('#whoIn').onchange = () => { const v = $('#whoIn').value.trim().slice(0, 30); store.set('spx_who', v); $('#whoIn').value = getWho(); toast('Đã lưu tên: ' + getWho(), 'ok'); };
 

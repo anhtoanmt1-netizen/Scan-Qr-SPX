@@ -19,6 +19,6 @@
    Để trống SHEET_URL = DATA chỉ áp dụng trên máy đã cập nhật (nhánh Hệ thống bị ẩn).
    ============================================================ */
 window.SPX_CONFIG = {
-  SHEET_URL: '',
+  SHEET_URL: 'https://script.google.com/macros/s/AKfycbz9T_qT8JX-FRvVkrWEfrT27LdcUzqlXhM152NtCNVIyFM2o9QMkXsPchGy8qjMajahhw/exec',
   SYNC_EVERY: 60      // giây: chu kỳ app tự hỏi Google Sheet xem có DATA mới không (tối thiểu 15)
 };
